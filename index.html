@@ -1,0 +1,1378 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>במסילה נעלה — ליווי יומי לתיקון המידות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf3e7; --bg2:#f4e8d3; --card:#fffaf0; --card2:#fdf3df;
+  --ink:#3d2c1e; --ink2:#7a6552; --line:#e6d5b8;
+  --gold:#b9822e; --gold2:#d9a441; --terra:#b4552d; --olive:#6d7c4f;
+  --btn:#8a5a24; --btn-ink:#fff8ec; --soft:#f1e2c6;
+  --shadow:0 10px 30px rgba(122,84,32,.13);
+  --radius:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1d150f; --bg2:#261b12; --card:#2a1f16; --card2:#332619;
+    --ink:#f3e6d0; --ink2:#c4ab8c; --line:#4a3826;
+    --gold:#e0aa4e; --gold2:#c98f33; --terra:#e08a5f; --olive:#a9bc84;
+    --btn:#c98f33; --btn-ink:#241708; --soft:#3a2b1b;
+    --shadow:0 10px 30px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink);
+  font-family:"Heebo",system-ui,sans-serif; font-size:17px; line-height:1.55;
+  background:
+    radial-gradient(120% 60% at 50% -10%, var(--bg2) 0%, transparent 60%),
+    var(--bg);
+  min-height:100dvh;
+  padding-bottom:calc(92px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+}
+h1,h2,h3,.serif{font-family:"Frank Ruhl Libre",serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+.wrap{max-width:760px;margin:0 auto;padding:20px 18px 10px}
+.sunrise{display:flex;align-items:center;gap:14px;margin:6px 2px 4px}
+.sunrise svg{flex:0 0 auto}
+.greet{font-size:15px;color:var(--ink2)}
+.greet b{color:var(--ink);font-weight:600}
+h1.title{font-size:clamp(30px,7vw,42px);font-weight:900;margin:2px 0 0;line-height:1.15}
+.subtitle{color:var(--ink2);margin:4px 0 0;font-size:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin:16px 0}
+.card h2{margin:0 0 6px;font-size:23px;font-weight:700}
+.card h3{margin:0 0 6px;font-size:19px}
+.muted{color:var(--ink2)} .small{font-size:14.5px}
+.big-cta{
+  display:block;width:100%;border:none;border-radius:24px;padding:26px 22px;margin:20px 0 6px;
+  background:linear-gradient(135deg,var(--gold2),var(--terra));color:#fff8ec;text-align:right;
+  box-shadow:0 14px 34px rgba(180,85,45,.35);
+}
+.big-cta .t{font-family:"Frank Ruhl Libre",serif;font-size:30px;font-weight:900;display:block;line-height:1.2}
+.big-cta .s{opacity:.92;font-size:16px}
+.big-cta:active{transform:scale(.99)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--btn);color:var(--btn-ink);border:none;border-radius:14px;
+  padding:12px 22px;font-weight:600;font-size:16.5px;text-decoration:none;
+}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.soft{background:var(--soft);color:var(--ink)}
+.btn.danger{background:transparent;color:var(--terra);border:1.5px solid var(--terra)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn-row .btn{flex:1 1 auto}
+.grid{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
+@media(min-width:620px){.grid.two{grid-template-columns:1fr 1fr}}
+.suggest{
+  text-align:right;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;box-shadow:var(--shadow);width:100%;
+}
+.suggest .k{font-size:13.5px;color:var(--gold);font-weight:700;letter-spacing:.02em}
+.suggest .t{font-family:"Frank Ruhl Libre",serif;font-size:21px;font-weight:700;margin:2px 0}
+.suggest .s{color:var(--ink2);font-size:15px}
+.topic{
+  display:flex;align-items:center;gap:14px;width:100%;text-align:right;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 18px;box-shadow:var(--shadow);
+}
+.topic .dot{width:12px;height:12px;border-radius:50%;background:var(--gold2);flex:0 0 auto;box-shadow:0 0 0 5px var(--soft)}
+.topic .tt{font-family:"Frank Ruhl Libre",serif;font-size:20px;font-weight:700;line-height:1.3}
+.topic .meta{color:var(--ink2);font-size:14px}
+.topic .chev{margin-inline-start:auto;color:var(--ink2);font-size:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{border:1.5px solid var(--line);background:var(--card2);border-radius:999px;padding:9px 16px;font-size:15px;min-height:42px}
+.chip:active{background:var(--soft)}
+label.f{display:block;margin:14px 0 6px;font-weight:600}
+input[type=text],input[type=password],input[type=time],textarea,select{
+  width:100%;background:var(--card2);border:1.5px solid var(--line);border-radius:14px;
+  padding:13px 15px;font-size:17px;outline:none;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+textarea{min-height:96px;resize:vertical;line-height:1.6}
+textarea.tall{min-height:130px}
+.dots{display:flex;gap:7px;align-items:center}
+.dots i{width:11px;height:11px;border-radius:50%;border:2px solid var(--gold);display:block}
+.dots i.on{background:var(--gold)}
+.rail{display:flex;align-items:center;gap:0;margin:18px 2px 6px}
+.rail .st{flex:1;text-align:center;position:relative}
+.rail .st::before{content:"";position:absolute;top:9px;inset-inline:0;height:2px;background:var(--line)}
+.rail .st:first-child::before{inset-inline-start:50%}
+.rail .st:last-child::before{inset-inline-end:50%}
+.rail .pt{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--gold);background:var(--card);margin:0 auto;position:relative;z-index:1}
+.rail .st.done .pt{background:var(--gold)}
+.rail .st.now .pt{background:var(--terra);border-color:var(--terra);box-shadow:0 0 0 6px var(--soft)}
+.rail .lb{font-size:12.5px;color:var(--ink2);margin-top:6px;line-height:1.25;padding:0 2px}
+.rail .st.now .lb{color:var(--ink);font-weight:700}
+.flow-q{font-family:"Frank Ruhl Libre",serif;font-size:clamp(27px,6.4vw,36px);font-weight:900;line-height:1.25;margin:10px 0 6px}
+.flow-hint{color:var(--ink2);font-size:16px;margin:0 0 6px}
+.phrase{
+  font-family:"Frank Ruhl Libre",serif;font-size:clamp(24px,6vw,32px);font-weight:700;line-height:1.4;
+  text-align:center;padding:22px 14px;background:var(--card2);border:1px solid var(--line);border-radius:var(--radius);margin:16px 0;
+}
+.progress-rail{display:flex;gap:6px;margin:14px 0 4px}
+.progress-rail i{flex:1;height:5px;border-radius:99px;background:var(--line)}
+.progress-rail i.on{background:var(--gold)}
+.step-k{font-size:14px;color:var(--gold);font-weight:700}
+.chain{margin:12px 0}
+.chain .link{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.chain .link .k{font-size:13px;color:var(--gold);font-weight:700}
+.chain .arrow{text-align:center;color:var(--gold);font-size:18px;line-height:1.4}
+.entry{border:1px solid var(--line);background:var(--card);border-radius:var(--radius);padding:16px 18px;margin:12px 0;box-shadow:var(--shadow)}
+.entry .head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.entry .kind{font-size:13px;font-weight:700;color:var(--gold)}
+.entry .when{color:var(--ink2);font-size:13.5px;margin-inline-start:auto}
+.entry .topic-name{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:18px}
+.entry .body{margin-top:8px;white-space:pre-wrap}
+.day-h{font-family:"Frank Ruhl Libre",serif;font-size:20px;font-weight:700;margin:26px 2px 4px}
+.timer-wrap{text-align:center;padding:10px 0}
+.timer-num{font-family:"Frank Ruhl Libre",serif;font-size:clamp(48px,14vw,72px);font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.ring{width:min(185px,52vw);height:auto;margin:2px auto;display:block}
+.ring .track{stroke:var(--line)} .ring .prog{stroke:var(--gold);transition:stroke-dashoffset 1s linear}
+.seg{display:flex;background:var(--soft);border-radius:14px;padding:4px;gap:4px;margin:12px 0}
+.seg button{flex:1;border:none;background:transparent;border-radius:11px;padding:10px 6px;font-weight:600;color:var(--ink2)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+nav.bottom{
+  position:fixed;bottom:0;inset-inline:0;z-index:40;
+  background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+nav.bottom .in{max-width:760px;margin:0 auto;display:flex}
+nav.bottom button{
+  flex:1;background:none;border:none;padding:10px 4px 8px;color:var(--ink2);
+  font-size:13.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:58px;
+}
+nav.bottom button .ic{font-size:21px;line-height:1}
+nav.bottom button.on{color:var(--terra)}
+.banner{
+  position:fixed;top:14px;inset-inline:14px;z-index:60;max-width:640px;margin:0 auto;
+  background:var(--card);border:1.5px solid var(--gold);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);
+}
+.banner .t{font-family:"Frank Ruhl Libre",serif;font-size:20px;font-weight:700}
+.switch-row{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.switch-row:last-child{border-bottom:none}
+.switch-row .tx{flex:1}
+.switch{position:relative;width:56px;height:32px;flex:0 0 auto}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}
+.switch .tr{position:absolute;inset:0;background:var(--line);border-radius:99px;transition:.2s}
+.switch .tr::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.switch input:checked + .tr{background:var(--olive)}
+.switch input:checked + .tr::after{transform:translateX(-24px)}
+.rem-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rem-row:last-child{border-bottom:none}
+.rem-row .tm{font-family:"Frank Ruhl Libre",serif;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.icon-btn{background:none;border:none;color:var(--ink2);font-size:20px;padding:8px;min-width:44px}
+.notice{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:13px 16px;font-size:15px;color:var(--ink2);margin:12px 0}
+.notice b{color:var(--ink)}
+.empty{text-align:center;padding:26px 16px;color:var(--ink2)}
+.empty .big{font-family:"Frank Ruhl Libre",serif;font-size:24px;color:var(--ink);font-weight:700}
+.stat-row{display:flex;gap:12px;margin:14px 0}
+.stat{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.stat .n{font-family:"Frank Ruhl Libre",serif;font-size:32px;font-weight:900;line-height:1.1}
+.stat .l{font-size:13.5px;color:var(--ink2)}
+a{color:var(--terra)}
+.topic-wrap{display:flex;gap:10px;align-items:stretch}
+.topic-wrap .topic{flex:1;min-width:0}
+.mini-btn{
+  background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
+  padding:10px 16px;font-weight:600;color:var(--ink2);box-shadow:var(--shadow);flex:0 0 auto;
+}
+.mini-btn.danger{color:var(--terra);border-color:var(--terra)}
+.entry-actions{display:flex;gap:10px;margin-top:14px}
+.entry-actions .btn{flex:1;padding:10px 14px}
+.danger-zone{border:1.5px solid var(--terra);border-radius:var(--radius);padding:18px;margin:16px 0;background:var(--card)}
+.danger-zone h3{color:var(--terra)}
+.modal-back{
+  position:fixed;inset:0;z-index:70;background:rgba(43,28,12,.48);
+  display:flex;align-items:flex-end;justify-content:center;padding:14px;
+  padding-bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+@media(min-width:620px){.modal-back{align-items:center}}
+.modal{
+  background:var(--card);border:1px solid var(--line);border-radius:22px;
+  padding:22px;width:100%;max-width:540px;max-height:88dvh;overflow:auto;box-shadow:var(--shadow);
+}
+.modal h2{margin:0 0 8px;font-size:24px}
+.modal .choice{
+  display:block;width:100%;text-align:right;background:var(--card2);
+  border:1.5px solid var(--line);border-radius:16px;padding:15px 17px;margin:10px 0;
+}
+.modal .choice .t{font-weight:700;font-size:17px;display:block}
+.modal .choice .s{color:var(--ink2);font-size:14.5px}
+.modal .choice.danger{border-color:var(--terra)}
+.modal .choice.danger .t{color:var(--terra)}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app" aria-live="polite"></main>
+<nav class="bottom" id="nav" aria-label="ניווט ראשי"></nav>
+<div id="banner-slot"></div>
+<div id="modal-slot"></div>
+<script>
+"use strict";
+/* ============ במסילה נעלה — גרסה ראשונית ============
+   הכול מקומי במכשיר (localStorage). אין שרת, אין חשבון. */
+var LS_KEY = "bamesila-naale-v1";
+
+var LAYERS = [
+  {n:1, name:"מה דעתי", desc:"לשאול על כל מצב: מה דעתי עליו? איך צריך להרגיש, איך צריך להגיב — זו דעתי עכשיו."},
+  {n:2, name:"מי אמר", desc:"לבדוק את הדעה: מי אמר שככה צריך? ולחפש — אין דעות אחרות?!"},
+  {n:3, name:"חלל פנוי", desc:"חצי שעה קבועה ביום בזמן מורכב, ובתוכה שתיקת 3+2 בכל דחיפה לדבר."},
+  {n:4, name:"תלוי רק בי", desc:"מפה זה תלוי רק בי — מה אני רוצה? אחרי שנמצאה דעה אחרת הגיונית."},
+  {n:5, name:"על מה אתחרט", desc:"לפני החלטה: על איזה מהם אתחרט יותר אחר כך?"},
+  {n:6, name:"בדיקת רצון", desc:"איזה צד מרגיש דביקות באמת, ואיזה שחרור למהלך טבעי?"}
+];
+var EXAMPLES = [
+  "כעס על ילד שלא מקשיב לי בבוקר",
+  "פגיעה כשמעירים לי",
+  "דאגה לפני שינה",
+  "חוסר סבלנות בפקק",
+  "עלבון כשלא מעריכים אותי",
+  "דחיינות במשימה חשובה"
+];
+var KIND_LABEL = {flow:"תהליך", quick:"מה דעתי", purpose:"מבחן התכלית", chalal:"חלל פנוי", distrac:"הסחת דעת"};
+
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+function todayKey(d){ d=d||new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
+
+var defaultState = function(){ return {
+  topics: [], entries: [], practices: [],
+  layer: 1, layerSince: Date.now(), layerSnoozeUntil: 0,
+  reminders: [
+    {id:uid(), time:"07:30", label:"בוקר — רגע למה דעתי?", on:true},
+    {id:uid(), time:"18:00", label:"זמן חלל פנוי", on:true},
+    {id:uid(), time:"21:30", label:"ערב — סקירה קצרה של היום", on:false}
+  ],
+  shabbatGuard: true,
+  notified: {}
+};};
+
+var S;
+try { S = JSON.parse(localStorage.getItem(LS_KEY)) || defaultState(); }
+catch(e){ S = defaultState(); }
+if(!S.topics) S = defaultState();
+
+function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(S)); }catch(e){} }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function topicById(id){ for(var i=0;i<S.topics.length;i++) if(S.topics[i].id===id) return S.topics[i]; return null; }
+function fmtWhen(ts){
+  var d=new Date(ts), now=new Date();
+  var time = d.toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"});
+  if(todayKey(d)===todayKey(now)) return "היום "+time;
+  var y=new Date(now); y.setDate(now.getDate()-1);
+  if(todayKey(d)===todayKey(y)) return "אתמול "+time;
+  return d.toLocaleDateString("he-IL",{day:"numeric",month:"long"})+" "+time;
+}
+function dayLabel(ts){
+  var d=new Date(ts), now=new Date();
+  if(todayKey(d)===todayKey(now)) return "היום";
+  var y=new Date(now); y.setDate(now.getDate()-1);
+  if(todayKey(d)===todayKey(y)) return "אתמול";
+  return d.toLocaleDateString("he-IL",{weekday:"long",day:"numeric",month:"long"});
+}
+function quickToday(){
+  var k=todayKey(), c=0;
+  S.entries.forEach(function(e){ if(e.kind==="quick" && todayKey(new Date(e.createdAt))===k) c++; });
+  return c;
+}
+function lastPractice(topicId){
+  var best=0;
+  S.entries.forEach(function(e){ if(e.topicId===topicId && e.createdAt>best) best=e.createdAt; });
+  return best;
+}
+function topicCount(topicId){ var c=0; S.entries.forEach(function(e){ if(e.topicId===topicId) c++; }); return c; }
+
+/* ---------- ניווט ---------- */
+var view = "home";
+var timers = [];
+function clearTimers(){ timers.forEach(clearInterval); timers=[]; }
+function go(v, arg){ clearTimers(); view=v; render(arg); window.scrollTo(0,0); }
+
+var NAV = [
+  {v:"home", ic:"☀", t:"עכשיו"},
+  {v:"journal", ic:"✎", t:"יומן"},
+  {v:"progress", ic:"⌁", t:"המסילה שלי"},
+  {v:"settings", ic:"⚙", t:"הגדרות"}
+];
+function renderNav(){
+  var el=document.getElementById("nav");
+  var main = (view==="flow"||view==="quick"||view==="purpose"||view==="chalal"||view==="addTopic"||view==="distrac") ? "home"
+    : view==="editEntry" ? "journal"
+    : view==="editTopic" ? editReturn : view;
+  el.innerHTML = '<div class="in">' + NAV.map(function(n){
+    return '<button class="'+(main===n.v?"on":"")+'" onclick="go(\''+n.v+'\')" aria-label="'+n.t+'"><span class="ic">'+n.ic+'</span>'+n.t+'</button>';
+  }).join("") + "</div>";
+}
+function render(arg){
+  renderNav();
+  var app=document.getElementById("app");
+  if(view==="home") app.innerHTML = vHome();
+  else if(view==="addTopic") app.innerHTML = vAddTopic();
+  else if(view==="flow") app.innerHTML = vFlow();
+  else if(view==="quick") app.innerHTML = vQuick();
+  else if(view==="purpose") app.innerHTML = vPurpose();
+  else if(view==="chalal"){ app.innerHTML = vChalal(); initChalal(); }
+  else if(view==="distrac") app.innerHTML = vDistrac();
+  else if(view==="journal") app.innerHTML = vJournal();
+  else if(view==="editEntry") app.innerHTML = vEditEntry();
+  else if(view==="editTopic") app.innerHTML = vEditTopic();
+  else if(view==="progress") app.innerHTML = vProgress();
+  else if(view==="settings") app.innerHTML = vSettings();
+  var first = app.querySelector("textarea,input[type=text]");
+  if(first && (view==="flow"||view==="quick"||view==="addTopic")) { /* לא מקפיצים מקלדת אוטומטית בנייד */ }
+}
+
+function sunriseSVG(){
+  return '<svg width="54" height="38" viewBox="0 0 54 38" aria-hidden="true">'
+    +'<circle cx="27" cy="26" r="10" fill="var(--gold2)"/>'
+    +'<g stroke="var(--gold)" stroke-width="2.4" stroke-linecap="round">'
+    +'<line x1="27" y1="4" x2="27" y2="10"/><line x1="9" y1="12" x2="13" y2="16"/>'
+    +'<line x1="45" y1="12" x2="41" y2="16"/><line x1="3" y1="26" x2="9" y2="26"/>'
+    +'<line x1="45" y1="26" x2="51" y2="26"/></g>'
+    +'<line x1="2" y1="35" x2="52" y2="35" stroke="var(--terra)" stroke-width="2.4" stroke-linecap="round"/></svg>';
+}
+function railHTML(current){
+  return '<div class="rail">' + LAYERS.map(function(L){
+    var cls = L.n<current ? "done" : (L.n===current ? "now" : "");
+    return '<div class="st '+cls+'"><div class="pt"></div><div class="lb">'+L.name+'</div></div>';
+  }).join("") + "</div>";
+}
+function layerSuggestion(){
+  if(S.layer>=LAYERS.length) return false;
+  if(Date.now() < (S.layerSnoozeUntil||0)) return false;
+  var since = S.entries.filter(function(e){ return e.createdAt >= S.layerSince; }).length;
+  var days = (Date.now()-S.layerSince)/86400000;
+  return since>=4 || (days>=7 && since>=2);
+}
+/* ================= בית — עכשיו ================= */
+function greeting(){
+  var h=new Date().getHours();
+  if(h<5) return "לילה שקט";
+  if(h<12) return "בוקר טוב";
+  if(h<17) return "צהריים טובים";
+  if(h<21) return "ערב טוב";
+  return "לילה טוב";
+}
+function hebrewDate(){
+  try{ return new Intl.DateTimeFormat("he-IL-u-ca-hebrew",{day:"numeric",month:"long",year:"numeric"}).format(new Date()); }
+  catch(e){ return new Date().toLocaleDateString("he-IL",{weekday:"long",day:"numeric",month:"long"}); }
+}
+function suggestions(){
+  var h=new Date().getHours(), list=[];
+  var q=quickToday();
+  if(h<12){
+    list.push({k:"בוקר", t:"מה דעתי על הבוקר הזה?", s:"שאלה קצרה בנקודה פשוטה. היום: "+q+" מתוך 5.", go:"quick"});
+    list.push({k:"לפני היום", t:"מבחן התכלית", s:"רגש שעולה — יש לו סיבה, אבל יש לו תכלית?", go:"purpose"});
+  } else if(h<18){
+    list.push({k:"רגע פנוי", t:"מה דעתי עכשיו?", s:"אחת מחמש השאלות היומיות. היום: "+q+" מתוך 5.", go:"quick"});
+    list.push({k:"זמן קבוע", t:"חצי שעת חלל פנוי", s:"בזמן מורכב, עם שתיקת 3+2 בכל דחיפה לדבר.", go:"chalal"});
+  } else {
+    list.push({k:"ערב", t:"חצי שעת חלל פנוי", s:"לסגור את היום בשקט, עם שתיקת 3+2.", go:"chalal"});
+    list.push({k:"סקירת יום", t:"מה דעתי על היום שהיה?", s:"בלי ציונים. רק לשים לב. היום: "+q+" מתוך 5.", go:"quick"});
+  }
+  list.push({k:"רגש עלה", t:"מבחן התכלית בשתי שאלות", s:"מה התכלית שהרגש רוצה להשיג — והאם ישיג אותה כראוי?", go:"purpose"});
+  return list.slice(0,3);
+}
+function recurringOpinions(){
+  var stop={"אני":1,"הוא":1,"היא":1,"זה":1,"לא":1,"של":1,"על":1,"את":1,"עם":1,"לי":1,"לו":1,"לה":1,"מה":1,"כי":1,"אם":1,"גם":1,"כל":1,"יש":1,"אין":1,"היה":1,"צריך":1,"רוצה":1,"מרגיש":1,"שלי":1,"אותי":1,"אבל":1,"ככה":1,"יותר":1,"מאוד":1,"כמו":1,"אז":1,"רק":1,"עד":1,"אל":1,"מן":1,"בו":1,"בה":1,"שלא":1,"הזה":1,"הזאת":1,"אחד":1,"אחרי":1,"לפני":1,"כש":1,"בגלל":1};
+  var map={};
+  S.entries.forEach(function(e){
+    var text=((e.opinionFeeling||"")+" "+(e.whoSaid||"")).replace(/[.,!?;:"'()\-–—]/g," ");
+    var seen={};
+    text.split(/\s+/).forEach(function(w){
+      w=w.trim(); if(w.length<3||stop[w]||seen[w]) return; seen[w]=1;
+      if(!map[w]) map[w]={word:w,entries:0,topics:{}};
+      map[w].entries++; if(e.topicId) map[w].topics[e.topicId]=1;
+    });
+  });
+  return Object.keys(map).map(function(k){ var m=map[k]; m.topicCount=Object.keys(m.topics).length; return m; })
+    .filter(function(m){ return m.topicCount>=2 || m.entries>=3; })
+    .sort(function(a,b){ return (b.topicCount-a.topicCount)||(b.entries-a.entries); })
+    .slice(0,3);
+}
+function vHome(){
+  var L=LAYERS[S.layer-1];
+  var html = '<div class="sunrise">'+sunriseSVG()+'<div>'
+    +'<div class="greet"><b>'+greeting()+'</b> · '+esc(hebrewDate())+'</div>'
+    +'<h1 class="title">במסילה נעלה</h1>'
+    +'<p class="subtitle">ליווי יומי לתיקון המידות, בנעימות.</p></div></div>';
+
+  html += '<button class="big-cta" onclick="startFlow()"><span class="t">קרה משהו עכשיו</span>'
+    +'<span class="s">ישר למה דעתי — שאלה אחת בכל פעם, בלי לחשוב הרבה.</span></button>';
+
+  if(layerSuggestion()){
+    var next=LAYERS[S.layer];
+    html += '<div class="card"><h2>אולי הגיע הזמן לעלות שכבה?</h2>'
+      +'<p class="muted">תרגלת את שכבת ״'+L.name+'״. השכבה הבאה: <b>'+next.name+'</b> — '+next.desc+'</p>'
+      +'<p class="muted small">ההצעה שלי, ההחלטה שלך. אפשר גם להישאר עוד.</p>'
+      +'<div class="btn-row"><button class="btn" onclick="setLayer('+(S.layer+1)+')">עולים ל״'+next.name+'״</button>'
+      +'<button class="btn ghost" onclick="snoozeLayer()">עוד לא</button></div></div>';
+  }
+
+  html += '<h2 class="serif" style="font-size:22px;margin:24px 2px 0">הצעד הבא</h2><div class="grid two">'
+    + suggestions().map(function(s){
+        return '<button class="suggest" onclick="go(\''+s.go+'\')"><div class="k">'+s.k+'</div><div class="t">'+s.t+'</div><div class="s">'+s.s+'</div></button>';
+      }).join("") + "</div>";
+
+  var rec=recurringOpinions();
+  if(rec.length){
+    html += '<div class="card"><h3>שמת לב?</h3><p class="muted">מילים שחוזרות בתיעודים שלך, גם בין נושאים שונים — אולי שם השורש:</p>'
+      +'<div class="chips">'+rec.map(function(r){ return '<span class="chip">״'+esc(r.word)+'״ · '+r.entries+' פעמים'+(r.topicCount>1?' · '+r.topicCount+' נושאים':'')+'</span>'; }).join("")+'</div>'
+      +'<button class="btn soft" onclick="go(\'journal\')">לראות ביומן</button></div>';
+  }
+
+  html += '<h2 class="serif" style="font-size:22px;margin:24px 2px 10px">זירות התרגול שלי</h2>';
+  if(!S.topics.length){
+    html += '<div class="card empty"><div class="big">במה מתחילים?</div>'
+      +'<p>נושא נקודתי עובד הכי טוב: לא ״כעס״ בכלל, אלא המקרה שחוזר על עצמו בחיים.</p>'
+      +'<div class="chips" style="justify-content:center">'+EXAMPLES.slice(0,4).map(function(e){
+          return '<button class="chip" onclick="quickAddTopic(this.textContent)">'+esc(e)+'</button>'; }).join("")+'</div>'
+      +'<button class="btn" onclick="go(\'addTopic\')">להוסיף נושא משלי</button></div>';
+  } else {
+    html += '<div class="grid">' + S.topics.map(function(t){
+      var last=lastPractice(t.id), c=topicCount(t.id);
+      return '<div class="topic-wrap"><button class="topic" onclick="startFlow(\''+t.id+'\')"><span class="dot"></span><span>'
+        +'<span class="tt">'+esc(t.title)+'</span><br><span class="meta">'
+        +(c? c+" תיעודים · לאחרונה "+fmtWhen(last) : "עוד לא תורגל — המקרה הראשון מחכה")
+        +'</span></span><span class="chev">‹</span></button>'
+        +'<button class="mini-btn" aria-label="עריכת הנושא '+esc(t.title)+'" onclick="openEditTopic(\''+t.id+'\',\'home\')">עריכה</button></div>';
+    }).join("") + "</div>"
+    + '<button class="btn ghost" style="width:100%" onclick="go(\'addTopic\')">+ נושא נוסף</button>'
+    + '<p class="muted small" style="margin:10px 2px 0">המידע שלך: בכל נושא אפשר לשנות שם או למחוק — בכפתור ״עריכה״ לידו.</p>';
+  }
+
+  html += '<div class="card"><h3>השכבה שלי: '+L.name+'</h3>'
+    +'<p class="muted small" style="margin:0">'+L.desc+'</p>'
+    + railHTML(S.layer)
+    +'<div class="btn-row"><button class="btn soft" onclick="go(\'progress\')">המסילה שלי</button>'
+    +(S.layer<LAYERS.length? '<button class="btn ghost" onclick="setLayer('+(S.layer+1)+')">לעלות שכבה ביוזמתי</button>':'')
+    +'</div></div>';
+
+  html += '<p class="muted small" style="text-align:center;margin:18px 0">הכול נשמר רק במכשיר הזה. בלי חשבון, בלי שרת.</p>';
+  return html;
+}
+function setLayer(n){
+  if(n<1||n>LAYERS.length) return;
+  S.layer=n; S.layerSince=Date.now(); S.layerSnoozeUntil=0; save(); go("home");
+  showBanner("עלינו שכבה", "עכשיו עובדים על ״"+LAYERS[n-1].name+"״. השכבות הקודמות לא נעלמות — הן תמיד שם.");
+}
+function snoozeLayer(){ S.layerSnoozeUntil=Date.now()+3*86400000; save(); go("home"); }
+
+/* ================= נושאים ================= */
+function quickAddTopic(title){
+  title=title.trim(); if(!title) return;
+  S.topics.push({id:uid(), title:title, createdAt:Date.now()}); save(); go("home");
+  showBanner("נוסף נושא", "״"+title+"״ — כשהמקרה יקרה, לחץ ״קרה משהו עכשיו״.");
+}
+function vAddTopic(){
+  return '<button class="btn ghost" onclick="go(\'home\')">→ חזרה</button>'
+    +'<h1 class="title" style="margin-top:14px">נושא חדש</h1>'
+    +'<p class="subtitle">נקודתי עדיף על כללי: המקרה המסוים שחוזר, עם מי ומתי. אפשר גם כללי, אם זה מה שמדבר אליך עכשיו.</p>'
+    +'<div class="card"><label class="f" for="topic-title">הנושא שלי</label>'
+    +'<input type="text" id="topic-title" placeholder="למשל: כעס על ילד שלא מקשיב לי בבוקר" maxlength="120">'
+    +'<p class="muted small">דוגמאות — לחיצה ממלאת, אפשר לערוך:</p>'
+    +'<div class="chips">'+EXAMPLES.map(function(e){
+        return '<button class="chip" onclick="document.getElementById(\'topic-title\').value=this.textContent">'+esc(e)+'</button>'; }).join("")+'</div>'
+    +'<div class="btn-row"><button class="btn" onclick="addTopic()">להוסיף</button></div></div>'
+    +'<div class="notice">השכבה וההתקדמות שייכות <b>לך</b>, לא לנושא. הנושאים הם זירות תרגול — השורש מתגלה מהחיים, לא מהרצאה.</div>';
+}
+function addTopic(){
+  var v=document.getElementById("topic-title").value.trim();
+  if(!v){ showBanner("רגע","כתוב נושא, או בחר דוגמה."); return; }
+  quickAddTopic(v);
+}
+/* ---------- חלון אישור בתוך העמוד ---------- */
+var modalAction=null;
+function openModal(html){
+  document.getElementById("modal-slot").innerHTML =
+    '<div class="modal-back" onclick="if(event.target===this)closeModal()">'
+    +'<div class="modal" role="dialog" aria-modal="true">'+html+'</div></div>';
+  var first=document.querySelector("#modal-slot .modal .btn, #modal-slot .modal .choice");
+  if(first) first.focus();
+}
+function closeModal(){ modalAction=null; document.getElementById("modal-slot").innerHTML=""; }
+function confirmModal(title,body,confirmLabel,onConfirm){
+  modalAction=onConfirm;
+  openModal('<h2>'+esc(title)+'</h2><p class="muted">'+body+'</p>'
+    +'<div class="btn-row"><button class="btn ghost" onclick="closeModal()">ביטול</button>'
+    +'<button class="btn danger" onclick="runModalAction()">'+esc(confirmLabel)+'</button></div>');
+}
+function runModalAction(){ var f=modalAction; closeModal(); if(f) f(); }
+
+/* ---------- עריכה ומחיקה של נושא ---------- */
+var editingTopicId=null, editReturn="home";
+function openEditTopic(id,ret){ editingTopicId=id; editReturn=ret||"home"; go("editTopic"); }
+function vEditTopic(){
+  var t=topicById(editingTopicId);
+  if(!t) return '<div class="card empty"><div class="big">הנושא כבר לא כאן</div>'
+    +'<div class="btn-row"><button class="btn" onclick="go(\'home\')">חזרה לעכשיו</button></div></div>';
+  var c=topicCount(t.id);
+  return '<button class="btn ghost" onclick="go(\''+editReturn+'\')">→ חזרה</button>'
+    +'<h1 class="title" style="margin-top:14px">עריכת נושא</h1>'
+    +'<p class="subtitle">המידע שלך — אפשר לשנות שם, ואפשר למחוק. שום דבר לא נמחק בלי אישור שלך.</p>'
+    +'<div class="card"><label class="f" for="edit-topic-title">שם הנושא</label>'
+    +'<input type="text" id="edit-topic-title" value="'+esc(t.title)+'" maxlength="120">'
+    +'<p class="muted small">'+(c? c+" תיעודים שייכים לנושא הזה. שינוי שם לא מוחק שום תיעוד." : "עוד אין תיעודים בנושא הזה.")+'</p>'
+    +'<div class="btn-row"><button class="btn" onclick="saveTopicName()">שמירת השם</button></div></div>'
+    +'<div class="danger-zone"><h3>מחיקת הנושא</h3>'
+    +'<p class="muted small">אם הוספת אותו בטעות, או שהוא כבר לא מדבר אליך — אפשר למחוק. '
+    +(c? "במחיקה תבחר אם התיעודים שלו ("+c+") יישארו ביומן או יימחקו יחד איתו." : "אין לו תיעודים, אז זו מחיקה פשוטה.")+'</p>'
+    +'<div class="btn-row"><button class="btn danger" onclick="openDeleteTopic(\''+t.id+'\')">מחיקת הנושא…</button></div></div>';
+}
+function saveTopicName(){
+  var t=topicById(editingTopicId); if(!t) return;
+  var v=document.getElementById("edit-topic-title").value.trim();
+  if(!v){ showBanner("רגע","שם הנושא לא יכול להיות ריק. אם אין בו צורך — אפשר למחוק אותו למטה."); return; }
+  t.title=v; save(); go(editReturn);
+  showBanner("השם עודכן","מעכשיו: ״"+v+"״.");
+}
+function openDeleteTopic(id){
+  var t=topicById(id); if(!t) return;
+  var c=topicCount(id);
+  if(!c){
+    confirmModal("למחוק את הנושא?",
+      "״"+esc(t.title)+"״ יימחק. אין לו תיעודים, אז שום דבר אחר לא ייפגע.",
+      "כן, למחוק", function(){ doDeleteTopic(id,false); });
+    return;
+  }
+  openModal('<h2>למחוק את ״'+esc(t.title)+'״?</h2>'
+    +'<p class="muted">לנושא הזה יש '+c+' תיעודים ביומן. מה לעשות איתם? הבחירה שלך:</p>'
+    +'<button class="choice" onclick="doDeleteTopic(\''+id+'\',false)">'
+    +'<span class="t">למחוק רק את הנושא</span>'
+    +'<span class="s">'+c+' התיעודים יישארו ביומן, בלי שיוך לנושא. אפשר למחוק אותם אחר כך אחד־אחד.</span></button>'
+    +'<button class="choice danger" onclick="doDeleteTopic(\''+id+'\',true)">'
+    +'<span class="t">למחוק את הנושא ואת התיעודים שלו</span>'
+    +'<span class="s">גם הנושא וגם '+c+' התיעודים יימחקו מהמכשיר. בלי גיבוי אין דרך חזרה.</span></button>'
+    +'<div class="btn-row"><button class="btn ghost" onclick="closeModal()">ביטול — לא למחוק</button></div>');
+}
+function doDeleteTopic(id,withEntries){
+  var idx=-1, t=null;
+  S.topics.forEach(function(x,i){ if(x.id===id){ idx=i; t=x; } });
+  if(!t){ closeModal(); return; }
+  var affected=S.entries.filter(function(e){ return e.topicId===id; })
+    .map(function(e){ return JSON.parse(JSON.stringify(e)); });
+  closeModal();
+  S.topics.splice(idx,1);
+  if(withEntries) S.entries=S.entries.filter(function(e){ return e.topicId!==id; });
+  else S.entries.forEach(function(e){ if(e.topicId===id) e.topicId=null; });
+  save();
+  go(view==="editTopic" ? editReturn : view);
+  showBanner("הנושא נמחק",
+    "״"+t.title+"״ נמחק"+(affected.length
+      ? (withEntries? ", יחד עם "+affected.length+" התיעודים שלו." : ". "+affected.length+" התיעודים שלו נשארו ביומן.")
+      : "."),
+    "ביטול המחיקה", function(){
+      if(!topicById(id)) S.topics.splice(Math.min(idx,S.topics.length),0,t);
+      if(withEntries){
+        affected.forEach(function(copy){
+          if(!S.entries.some(function(e){ return e.id===copy.id; })) S.entries.push(copy);
+        });
+      } else {
+        var ids={}; affected.forEach(function(copy){ ids[copy.id]=1; });
+        S.entries.forEach(function(e){ if(ids[e.id]) e.topicId=id; });
+      }
+      save(); render();
+      showBanner("הוחזר","״"+t.title+"״ חזר למקומו, עם התיעודים שלו.");
+    });
+}
+/* ================= זרימת תהליך ================= */
+var F=null; /* מצב הזרימה הנוכחית */
+function flowSteps(full){
+  var layer = full ? 6 : S.layer;
+  var steps=[{id:"case"},{id:"opinion"}];
+  if(layer>=2){ steps.push({id:"who"}); steps.push({id:"alt"}); }
+  if(layer>=4) steps.push({id:"want"});
+  if(layer>=5) steps.push({id:"regret"});
+  if(layer>=6) steps.push({id:"will"});
+  steps.push({id:"decision"});
+  return steps;
+}
+function startFlow(topicId){
+  flowSaved=false;
+  F={topicId:topicId||null, full:false, step:0, data:{}, startedAt:Date.now(), picking:!topicId};
+  go("flow");
+}
+function vFlow(){
+  if(!F) { go("home"); return ""; }
+  if(F.picking){
+    var html='<button class="btn ghost" onclick="go(\'home\')">→ חזרה</button>'
+      +'<h1 class="title" style="margin-top:14px">קרה משהו עכשיו</h1>'
+      +'<p class="subtitle">לאיזה נושא זה שייך? אפשר גם בלי נושא.</p><div class="grid" style="margin-top:18px">';
+    S.topics.forEach(function(t){
+      html+='<button class="topic" onclick="pickTopic(\''+t.id+'\')"><span class="dot"></span><span class="tt">'+esc(t.title)+'</span><span class="chev">‹</span></button>';
+    });
+    html+='<button class="topic" onclick="pickTopic(null)"><span class="dot" style="background:var(--olive)"></span><span class="tt">בלי נושא — סתם מקרה</span><span class="chev">‹</span></button></div>'
+      +'<button class="btn ghost" style="width:100%" onclick="go(\'addTopic\')">+ נושא חדש</button>'
+      +'<div class="notice">מוצף מדי בשביל תהליך? לפעמים הצעד הנכון הוא דווקא הסחה לגמרי. '
+      +'<button class="btn soft" style="margin-top:8px" onclick="go(\'distrac\')">אני מוצף — הסח דעת לגמרי</button></div>';
+    return html;
+  }
+  var steps=flowSteps(F.full);
+  if(F.step>=steps.length) return vFlowDone();
+  var st=steps[F.step], d=F.data;
+  var topic=F.topicId?topicById(F.topicId):null;
+  var head='<div class="step-k">'+(topic?esc(topic.title)+" · ":"")+'שלב '+(F.step+1)+' מתוך '+steps.length
+    +(F.full?' · התהליך המלא':' · שכבת ״'+LAYERS[S.layer-1].name+'״')+'</div>'
+    +'<div class="progress-rail">'+steps.map(function(_,i){ return '<i class="'+(i<=F.step?"on":"")+'"></i>'; }).join("")+'</div>';
+  var body="", nav="";
+  var last = F.step===steps.length-1;
+  nav='<div class="btn-row">'
+    +(F.step>0?'<button class="btn ghost" onclick="flowBack()">→ הקודם</button>':'<button class="btn ghost" onclick="go(\'home\')">יציאה</button>')
+    +'<button class="btn soft" onclick="flowNext(true)">לדלג</button>'
+    +'<button class="btn" onclick="flowNext(false)">'+(last?"לסיים":"הלאה")+'</button></div>'
+    +(F.step===0 && !F.full && S.layer<6 ? '<p class="muted small" style="text-align:center"><button class="icon-btn" style="font-size:15px;text-decoration:underline" onclick="F.full=true;render()">רוצה את כל השאלות, מעבר לשכבה שלי</button></p>':"");
+
+  if(st.id==="case"){
+    body='<div class="flow-q">מה קרה?</div><p class="flow-hint">בקצרה, כמו שזה. בלי ליפות ובלי להחמיר.</p>'
+      +'<textarea id="f-case" class="tall" placeholder="המקרה…">'+esc(d.case||"")+'</textarea>';
+  } else if(st.id==="opinion"){
+    body='<div class="flow-q">מה דעתי על המצב הזה?</div>'
+      +'<p class="flow-hint">מה שאתה מרגיש ועושה בפועל — זו דעתך עכשיו. לא האידיאל, לא מה ש״צריך״.</p>'
+      +'<label class="f" for="f-feel">איך צריך להרגיש כאן?</label>'
+      +'<textarea id="f-feel" placeholder="למשל: להיעלב, לכעוס, לדאוג…">'+esc(d.opinionFeeling||"")+'</textarea>'
+      +'<label class="f" for="f-react">ואיך צריך להגיב?</label>'
+      +'<textarea id="f-react" placeholder="למשל: להחזיר באותו מטבע, להסתגר, ללחוץ…">'+esc(d.opinionReaction||"")+'</textarea>';
+  } else if(st.id==="who"){
+    body='<div class="flow-q">מי אמר?</div>'
+      +'<p class="flow-hint">מי אמר שככה צריך להרגיש ולהגיב? חפש מדמה סותר — מה היית אומר לילד שנפגע ככה?</p>'
+      +(d.opinionFeeling?'<div class="notice">דעתך כרגע: <b>'+esc(d.opinionFeeling)+'</b>'+(d.opinionReaction?' · '+esc(d.opinionReaction):'')+'</div>':"")
+      +'<textarea id="f-who" class="tall" placeholder="מי אמר…">'+esc(d.whoSaid||"")+'</textarea>';
+  } else if(st.id==="alt"){
+    var strict = (F.full||S.layer>=4);
+    body='<div class="flow-q">אין דעות אחרות?!</div>'
+      +'<p class="flow-hint">'+(strict
+          ? 'בלי דעה אחרת הגיונית אין יכולת, ואין מה לדבר על רצון. אם לא נמצאת — זה ממצא חשוב, לא כישלון.'
+          : 'נסה לנסח דעה אחרת על אותו מצב. גם אם היא עוד לא מרגישה שלך.')+'</p>'
+      +'<textarea id="f-alt" class="tall" placeholder="אפשר גם לחשוב ש…">'+esc(d.alternativeOpinion||"")+'</textarea>'
+      +'<div class="btn-row"><button class="btn ghost" onclick="flowNoAlt()">לא מצאתי דעה אחרת</button></div>';
+  } else if(st.id==="want"){
+    body='<div class="phrase">מפה זה תלוי רק בי.<br>מה אני רוצה?</div>'
+      +'<p class="flow-hint">לא מה שיקרה, לא מה שהאחר יעשה — מה אתה רוצה, מכאן והלאה.</p>'
+      +'<textarea id="f-want" class="tall" placeholder="אני רוצה…">'+esc(d.whatIWant||"")+'</textarea>';
+  } else if(st.id==="regret"){
+    body='<div class="flow-q">על איזה מהם אתחרט יותר?</div>'
+      +'<p class="flow-hint">מבט קדימה, לפני ההחלטה: אם אלך בדרך הישנה, ואם בדרך האחרת — על מה אתחרט יותר אחר כך?</p>'
+      +'<textarea id="f-regret" class="tall" placeholder="אתחרט יותר אם…">'+esc(d.regretMore||"")+'</textarea>';
+  } else if(st.id==="will"){
+    body='<div class="flow-q">בדיקת רצון</div>'
+      +'<p class="flow-hint">איזה צד מרגיש דביקות באמת, ואיזה שחרור למהלך טבעי?</p>'
+      +'<label class="f" for="f-stick">הצד הדביק</label>'
+      +'<textarea id="f-stick" placeholder="מה אני נאחז בו…">'+esc(d.willStick||"")+'</textarea>'
+      +'<label class="f" for="f-release">הצד המשחרר</label>'
+      +'<textarea id="f-release" placeholder="מה מרגיש כמו שחרור…">'+esc(d.willRelease||"")+'</textarea>';
+  } else if(st.id==="decision"){
+    body='<div class="flow-q">מה אתה עושה עכשיו?</div>'
+      +'<p class="flow-hint">צעד אחד, קטן וברור. אפשר גם: שום דבר, בינתיים.</p>'
+      +'<textarea id="f-decision" placeholder="עכשיו אני…">'+esc(d.decision||"")+'</textarea>';
+  }
+  return head+'<div class="card">'+body+nav+'</div>';
+}
+function flowCollect(){
+  var steps=flowSteps(F.full), st=steps[F.step];
+  if(!st) return;
+  var g=function(id){ var el=document.getElementById(id); return el?el.value.trim():""; };
+  if(st.id==="case") F.data.case=g("f-case");
+  else if(st.id==="opinion"){ F.data.opinionFeeling=g("f-feel"); F.data.opinionReaction=g("f-react"); }
+  else if(st.id==="who") F.data.whoSaid=g("f-who");
+  else if(st.id==="alt") F.data.alternativeOpinion=g("f-alt");
+  else if(st.id==="want") F.data.whatIWant=g("f-want");
+  else if(st.id==="regret") F.data.regretMore=g("f-regret");
+  else if(st.id==="will"){ F.data.willStick=g("f-stick"); F.data.willRelease=g("f-release"); }
+  else if(st.id==="decision") F.data.decision=g("f-decision");
+}
+function pickTopic(id){ F.topicId=id; F.picking=false; render(); }
+function flowBack(){ flowCollect(); if(F.step>0)F.step--; render(); }
+function flowNext(skip){
+  if(!skip) flowCollect();
+  F.step++; render();
+  if(F.step>=flowSteps(F.full).length) saveFlowEntry();
+}
+function flowNoAlt(){
+  F.data.alternativeOpinion=""; F.data.noAlternative=true;
+  F.step++; render();
+  if(F.step>=flowSteps(F.full).length) saveFlowEntry();
+}
+var flowSaved=false;
+function saveFlowEntry(){
+  if(flowSaved) return; flowSaved=true;
+  var d=F.data;
+  var hasContent=Object.keys(d).some(function(k){ return typeof d[k]==="string" && d[k].trim(); }) || d.noAlternative;
+  if(hasContent){
+    S.entries.push(Object.assign({id:uid(), kind:"flow", topicId:F.topicId, createdAt:Date.now(), layer:S.layer}, d));
+    save();
+  }
+}
+function chainHTML(e){
+  var links=[];
+  if(e.case) links.push(["המקרה",e.case]);
+  if(e.opinionFeeling||e.opinionReaction) links.push(["מה דעתי",[e.opinionFeeling,e.opinionReaction].filter(Boolean).join(" · ")]);
+  if(e.whoSaid) links.push(["מי אמר",e.whoSaid]);
+  if(e.alternativeOpinion) links.push(["דעה אחרת",e.alternativeOpinion]);
+  if(e.noAlternative) links.push(["דעה אחרת","לא נמצאה — וזה ממצא"]);
+  if(e.whatIWant) links.push(["מה אני רוצה",e.whatIWant]);
+  if(e.regretMore) links.push(["אתחרט יותר",e.regretMore]);
+  if(e.willStick||e.willRelease) links.push(["בדיקת רצון",[e.willStick?"דביקות: "+e.willStick:"",e.willRelease?"שחרור: "+e.willRelease:""].filter(Boolean).join(" · ")]);
+  if(e.decision) links.push(["עכשיו",e.decision]);
+  if(e.purpose) links.push(["תכלית הרגש",e.purpose]);
+  if(e.purposeAnswer) links.push(["ישיג כראוי?",e.purposeAnswer]);
+  if(e.note) links.push(["הערה",e.note]);
+  return '<div class="chain">'+links.map(function(l,i){
+    return (i?'<div class="arrow">↓</div>':"")+'<div class="link"><div class="k">'+l[0]+'</div>'+esc(l[1])+'</div>';
+  }).join("")+"</div>";
+}
+function vFlowDone(){
+  var d=F.data;
+  return '<div class="card" style="text-align:center"><div class="flow-q">עצרת. שאלת.</div>'
+    +'<p class="muted">זה העיקר — השאלה, לא התשובה. גם אם התשובה חוזרת על עצמה, זה מעולה.</p></div>'
+    + (Object.keys(d).length? '<div class="card"><h3>השרשרת שלך</h3>'+chainHTML(d)+'</div>':"")
+    +'<div class="btn-row"><button class="btn" onclick="F=null;flowSaved=false;go(\'home\')">חזרה לעכשיו</button>'
+    +'<button class="btn ghost" onclick="F=null;flowSaved=false;go(\'journal\')">לראות ביומן</button></div>';
+}
+
+/* ================= מה דעתי מהיר ================= */
+function vQuick(){
+  var q=quickToday();
+  var dots=""; for(var i=0;i<5;i++) dots+='<i class="'+(i<q?"on":"")+'"></i>';
+  return '<button class="btn ghost" onclick="go(\'home\')">→ חזרה</button>'
+    +'<h1 class="title" style="margin-top:14px">מה דעתי?</h1>'
+    +'<p class="subtitle">בנקודה פשוטה, חמש פעמים ביום. '+(q>=5?"היום כבר שאלת חמש — אפשר עוד, בנחת, בלי להשתטות בדעת.":"היום שאלת "+q+" מתוך 5.")+'</p>'
+    +'<div class="dots" style="margin:14px 2px" aria-label="היום '+q+' מתוך 5">'+dots+'</div>'
+    +'<div class="card">'
+    +'<label class="f" for="q-case">על איזה מצב? (אפשר בקצרה)</label>'
+    +'<input type="text" id="q-case" placeholder="המצב עכשיו…" maxlength="200">'
+    +'<label class="f" for="q-feel">איך צריך להרגיש כאן?</label>'
+    +'<textarea id="q-feel" placeholder="זו דעתי עכשיו, לא האידיאל…"></textarea>'
+    +'<label class="f" for="q-react">ואיך צריך להגיב?</label>'
+    +'<textarea id="q-react" placeholder="התגובה שהדעה דורשת…"></textarea>'
+    +(S.topics.length? '<label class="f" for="q-topic">שייך לנושא</label><select id="q-topic"><option value="">בלי נושא</option>'
+      +S.topics.map(function(t){ return '<option value="'+t.id+'">'+esc(t.title)+'</option>'; }).join("")+'</select>':"")
+    +'<div class="btn-row"><button class="btn" onclick="saveQuick()">שאלתי. לשמור</button></div></div>';
+}
+function saveQuick(){
+  var feel=document.getElementById("q-feel").value.trim();
+  var react=document.getElementById("q-react").value.trim();
+  var cs=document.getElementById("q-case").value.trim();
+  var topicEl=document.getElementById("q-topic");
+  if(!feel && !react && !cs){ showBanner("רגע","כתוב משהו אחד לפחות — גם מילה אחת מספיקה."); return; }
+  S.entries.push({id:uid(),kind:"quick",topicId:topicEl&&topicEl.value?topicEl.value:null,createdAt:Date.now(),layer:S.layer,
+    case:cs,opinionFeeling:feel,opinionReaction:react});
+  save(); go("home");
+  showBanner("נשמר","השאלה היא העיקר. עוד אחת אחר כך, בנקודה פשוטה אחרת.");
+}
+
+/* ================= מבחן התכלית ================= */
+var P=null;
+function vPurpose(){
+  if(!P) P={step:0,data:{}};
+  var d=P.data;
+  var head='<button class="btn ghost" onclick="P=null;go(\'home\')">→ חזרה</button>'
+    +'<h1 class="title" style="margin-top:14px">מבחן התכלית</h1>'
+    +'<div class="progress-rail">'+[0,1,2].map(function(i){ return '<i class="'+(i<=P.step?"on":"")+'"></i>'; }).join("")+'</div>';
+  if(P.step===0){
+    return head+'<div class="card"><div class="flow-q">איזה רגש עלה?</div>'
+      +'<p class="flow-hint">יש לך סיבה, ברור שיש לך סיבה. לא מתנגשים בסיבה — מעמיקים אותה.</p>'
+      +'<label class="f" for="p-feel">הרגש</label><input type="text" id="p-feel" placeholder="כעס / פגיעה / חרדה…" value="'+esc(d.feeling||"")+'">'
+      +'<label class="f" for="p-cause">והסיבה שלו?</label><textarea id="p-cause" placeholder="כי…">'+esc(d.cause||"")+'</textarea>'
+      +'<div class="btn-row"><button class="btn" onclick="purposeNext(1)">הלאה</button></div></div>';
+  }
+  if(P.step===1){
+    return head+'<div class="card"><div class="flow-q">מה התכלית שהרגש רוצה להשיג?</div>'
+      +'<p class="flow-hint">לרגש יש סיבה — אבל לאן הוא רוצה להגיע? מה הוא מנסה לתקן, להשיג, למנוע?</p>'
+      +'<textarea id="p-purpose" class="tall" placeholder="הרגש רוצה ש…">'+esc(d.purpose||"")+'</textarea>'
+      +'<div class="btn-row"><button class="btn ghost" onclick="P.step=0;render()">→ הקודם</button>'
+      +'<button class="btn" onclick="purposeNext(2)">הלאה</button></div></div>';
+  }
+  if(P.step===2){
+    return head+'<div class="card"><div class="flow-q">והאם ישיג אותה כראוי?</div>'
+      +'<p class="flow-hint">הדרך הזו — הרגש הזה, בעוצמה הזו — באמת תביא את התכלית?</p>'
+      +(d.purpose?'<div class="notice">התכלית: <b>'+esc(d.purpose)+'</b></div>':"")
+      +'<div class="grid">'
+      +'<button class="suggest" onclick="purposeAnswer(\'כן, כראוי\')"><div class="t">כן, כראוי</div><div class="s">יש תכלית, והדרך מובילה אליה. מותר.</div></button>'
+      +'<button class="suggest" onclick="purposeAnswer(\'לא ככה\')"><div class="t">לא ככה</div><div class="s">יש סיבה, אבל ככה התכלית לא תושג.</div></button>'
+      +'<button class="suggest" onclick="purposeAnswer(\'לא בטוח\')"><div class="t">לא בטוח</div><div class="s">גם זו תשובה. נשארים עם השאלה.</div></button>'
+      +'</div></div>';
+  }
+  var verdict = d.purposeAnswer==="כן, כראוי"
+    ? "יש סיבה ויש תכלית, והדרך כראוי — מותר לרגש הזה להיות כאן."
+    : d.purposeAnswer==="לא ככה"
+    ? "יש סיבה, ברור שיש סיבה — אבל התכלית לא תושג ככה. אולי יש דרך אחרת אליה, בלי הרגש הזה בעוצמה הזו."
+    : "לא בטוח — וזו עצירה טובה. השאלה תמשיך לעבוד.";
+  return head+'<div class="card"><div class="flow-q">המראה</div><p style="font-size:18px">'+verdict+'</p>'
+    +chainHTML({case:d.feeling?(d.feeling+(d.cause?" — כי "+d.cause:"")):"",purpose:d.purpose,purposeAnswer:d.purposeAnswer})
+    +'<div class="btn-row"><button class="btn" onclick="P=null;go(\'home\')">חזרה לעכשיו</button></div></div>';
+}
+function purposeNext(to){
+  if(P.step===0){ P.data.feeling=document.getElementById("p-feel").value.trim(); P.data.cause=document.getElementById("p-cause").value.trim(); }
+  if(P.step===1){ P.data.purpose=document.getElementById("p-purpose").value.trim(); }
+  P.step=to; render();
+}
+function purposeAnswer(a){
+  P.data.purposeAnswer=a; P.step=3;
+  S.entries.push({id:uid(),kind:"purpose",topicId:null,createdAt:Date.now(),layer:S.layer,
+    case:P.data.feeling?(P.data.feeling+(P.data.cause?" — כי "+P.data.cause:"")):"",
+    purpose:P.data.purpose||"", purposeAnswer:a});
+  save(); render();
+}
+
+/* ================= הסחה לגמרי ================= */
+function vDistrac(){
+  return '<button class="btn ghost" onclick="go(\'home\')">→ חזרה</button>'
+    +'<h1 class="title" style="margin-top:14px">הסחה לגמרי</h1>'
+    +'<p class="subtitle">לפעמים זה הצעד הנכון. לא הדחקה ולא זלזול ברגש — פשוט לא עכשיו. לתהליך נחזור בזמן קצוב, כשיהיה כוח.</p>'
+    +'<div class="card"><h3>לאן מסיחים?</h3>'
+    +'<div class="chips">'
+    +["הליכה קצרה בחוץ","כוס מים, לאט","מוזיקה שאוהבים","שיחה עם מישהו על משהו אחר","עבודה עם הידיים","לימוד קצר"].map(function(x){
+        return '<button class="chip" onclick="saveDistrac(this.textContent)">'+x+'</button>'; }).join("")
+    +'</div><p class="muted small">בחירה שומרת תיעוד קצר — גם הסחה היא עבודה.</p></div>';
+}
+function saveDistrac(what){
+  S.entries.push({id:uid(),kind:"distrac",topicId:null,createdAt:Date.now(),layer:S.layer,note:"הסחה לגמרי: "+what});
+  save(); go("home");
+  showBanner("בסדר גמור","לך ל"+what+". הנושא יחכה לזמן הקצוב.");
+}
+/* ================= חלל פנוי ================= */
+var C=null; /* {total,left,running,silence:{phase,left,running}|null,done} */
+function vChalal(){
+  if(!C) C={total:30*60,left:30*60,running:false,silence:null,done:false,startedAt:null};
+  return '<button class="btn ghost" onclick="go(\'home\')">→ חזרה</button>'
+    +'<h1 class="title" style="margin-top:14px">חלל פנוי</h1>'
+    +'<p class="subtitle">חצי שעה בזמן מורכב — השכמה, ארוחה, מעבר בין דברים. לא תענית דיבור: צמצום וריווח שבו הדעת חלה. כדאי לשתף את בני הבית מראש.</p>'
+    +'<div class="card"><div class="seg" role="group" aria-label="משך">'
+    +[30,15].map(function(m){ return '<button class="'+(C.total===m*60?"on":"")+'" onclick="chalalSet('+m+')">'+m+' דקות</button>'; }).join("")
+    +'</div>'
+    +'<div class="timer-wrap">'
+    +'<svg class="ring" viewBox="0 0 200 200" aria-hidden="true">'
+    +'<circle class="track" cx="100" cy="100" r="88" fill="none" stroke-width="10"/>'
+    +'<circle class="prog" id="ring-prog" cx="100" cy="100" r="88" fill="none" stroke-width="10" stroke-linecap="round" transform="rotate(-90 100 100)"/>'
+    +'</svg>'
+    +'<div class="timer-num" id="chalal-num">--:--</div>'
+    +'<div class="muted" id="chalal-state"></div>'
+    +'<div class="btn-row" style="max-width:420px;margin-inline:auto">'
+    +'<button class="btn" id="chalal-toggle" onclick="chalalToggle()">התחלה</button>'
+    +'<button class="btn ghost" onclick="chalalReset()">איפוס</button></div>'
+    +'</div>'
+    +'<div id="silence-slot"></div>'
+    +'</div>'
+    +'<div class="notice">בתוך חצי השעה, בכל <b>דחיפה לדבר</b> או בתקיפות: שתיקת <b>3+2</b> — שלוש דקות נושאים את הרגש ומבררים אותו בשקט, ועוד שתיים. שתיקה היא נשיאת רגש ובדיקתו, לא חסימה.</div>';
+}
+function fmtClock(sec){
+  sec=Math.max(0,Math.ceil(sec));
+  var m=Math.floor(sec/60), s=sec%60;
+  return (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+}
+function chalalPaint(){
+  var num=document.getElementById("chalal-num"); if(!num) return;
+  var ring=document.getElementById("ring-prog");
+  var state=document.getElementById("chalal-state");
+  var toggle=document.getElementById("chalal-toggle");
+  var circ=2*Math.PI*88;
+  if(C.silence){
+    var sil=C.silence;
+    num.textContent=fmtClock(sil.left);
+    ring.style.strokeDasharray=circ;
+    ring.style.strokeDashoffset=circ*(1-sil.left/sil.total);
+    state.innerHTML = sil.phase===1
+      ? "שתיקה — שלוש הדקות הראשונות: נושאים את הרגש, מבררים בשקט."
+      : "שתיקה — עוד שתי דקות. דבר והיפוכו: מרגישים, ועושים ההפך.";
+    toggle.textContent = sil.running? "השהיה" : "המשך שתיקה";
+  } else {
+    num.textContent=fmtClock(C.left);
+    ring.style.strokeDasharray=circ;
+    ring.style.strokeDashoffset=circ*(1-C.left/C.total);
+    state.textContent = C.done? "הזמן הושלם. איך היה?" : (C.running? "חלל פנוי…":"מוכן כשאתה מוכן.");
+    toggle.textContent = C.done? "עוד פעם" : (C.running? "השהיה" : (C.left<C.total? "המשך":"התחלה"));
+  }
+  var slot=document.getElementById("silence-slot");
+  if(slot){
+    if(C.silence){
+      slot.innerHTML='<div class="btn-row"><button class="btn soft" onclick="silenceSkip()">לסיים את השתיקה</button></div>';
+    } else if(C.running && !C.done){
+      slot.innerHTML='<button class="big-cta" style="margin:14px 0 0" onclick="silenceStart()"><span class="t" style="font-size:24px">דחיפה לדבר — שתיקת 3+2</span><span class="s">שלוש דקות נשיאה ובירור, ועוד שתיים.</span></button>';
+    } else if(C.done){
+      slot.innerHTML='<label class="f" for="chalal-note">משהו לשמור מהזמן הזה? (לא חובה)</label>'
+        +'<textarea id="chalal-note" placeholder="מה עלה בשקט…"></textarea>'
+        +'<div class="btn-row"><button class="btn" onclick="chalalSave()">לשמור ביומן</button></div>';
+    } else slot.innerHTML="";
+  }
+}
+function initChalal(){
+  chalalPaint();
+  var iv=setInterval(function(){
+    if(view!=="chalal"){ clearInterval(iv); return; }
+    if(C.silence && C.silence.running){
+      C.silence.left--;
+      if(C.silence.left<=0){
+        if(C.silence.phase===1){ C.silence={phase:2,total:120,left:120,running:true}; beep(); }
+        else { C.silence=null; beep(); showBanner("השתיקה הושלמה","חוזרים לחלל הפנוי. אפשר לדבר — או להמשיך לשתוק."); }
+      }
+      chalalPaint();
+    } else if(C.running && !C.done){
+      C.left--;
+      if(C.left<=0){ C.left=0; C.running=false; C.done=true; beep(); }
+      chalalPaint();
+    }
+  },1000);
+  timers.push(iv);
+}
+function chalalSet(min){ clearTimers(); C.total=min*60; C.left=min*60; C.running=false; C.done=false; C.silence=null; render(); }
+function chalalToggle(){
+  if(C.silence){ C.silence.running=!C.silence.running; }
+  else if(C.done){ C.left=C.total; C.done=false; C.running=true; C.startedAt=Date.now(); }
+  else { C.running=!C.running; if(C.running && !C.startedAt) C.startedAt=Date.now(); }
+  chalalPaint();
+}
+function chalalReset(){ C.left=C.total; C.running=false; C.done=false; C.silence=null; C.startedAt=null; chalalPaint(); }
+function silenceStart(){ C.silence={phase:1,total:180,left:180,running:true}; chalalPaint(); }
+function silenceSkip(){ C.silence=null; chalalPaint(); }
+function chalalSave(){
+  var note=document.getElementById("chalal-note");
+  S.practices.push({id:uid(),kind:"chalal",startedAt:C.startedAt||Date.now(),plannedMinutes:C.total/60,completedAt:Date.now()});
+  S.entries.push({id:uid(),kind:"chalal",topicId:null,createdAt:Date.now(),layer:S.layer,
+    note:("חלל פנוי "+(C.total/60)+" דקות"+(note&&note.value.trim()? " — "+note.value.trim():""))});
+  save(); C=null; go("home");
+  showBanner("נשמר","חצי שעה של חלל פנוי. בלי שיפוט אם דיברת — עצם המסגרת היא העבודה.");
+}
+var audioCtx=null;
+function beep(){
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    var o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.frequency.value=660; o.type="sine";
+    g.gain.setValueAtTime(0.0001,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.12,audioCtx.currentTime+0.05);
+    g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+0.9);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime+1);
+  }catch(e){}
+}
+
+/* ================= יומן ================= */
+var journalFilter="all";
+function vJournal(){
+  var entries=S.entries.slice().sort(function(a,b){ return b.createdAt-a.createdAt; });
+  var html='<h1 class="title">יומן</h1><p class="subtitle">התיעודים שלך, במילים שלך. ההתקדמות נראית מכאן. כל תיעוד אפשר לערוך או למחוק — המידע שלך.</p>';
+  var rec=recurringOpinions();
+  if(rec.length){
+    html+='<div class="card"><h3>דעות שחוזרות</h3><p class="muted small">מילים שחוזרות בין תיעודים ונושאים — אולי שם השורש שמנהל כמה ענפים:</p>'
+      +'<div class="chips">'+rec.map(function(r){ return '<span class="chip">״'+esc(r.word)+'״ · '+r.entries+' פעמים'+(r.topicCount>1?' · '+r.topicCount+' נושאים':'')+'</span>'; }).join("")+'</div></div>';
+  }
+  var kinds=[["all","הכול"],["flow","תהליכים"],["quick","מה דעתי"],["purpose","תכלית"],["chalal","חלל פנוי"]];
+  html+='<div class="seg">'+kinds.map(function(k){
+    return '<button class="'+(journalFilter===k[0]?"on":"")+'" onclick="journalFilter=\''+k[0]+'\';render()">'+k[1]+'</button>';
+  }).join("")+'</div>';
+  var shown=entries.filter(function(e){ return journalFilter==="all"||e.kind===journalFilter; });
+  if(!shown.length){
+    html+='<div class="card empty"><div class="big">עוד ריק כאן</div><p>התיעוד הראשון יגיע מהמקרה הראשון. או משאלת ״מה דעתי״ קצרה.</p>'
+      +'<button class="btn" onclick="go(\'quick\')">מה דעתי עכשיו?</button></div>';
+    return html;
+  }
+  var lastDay="";
+  shown.forEach(function(e){
+    var dl=dayLabel(e.createdAt);
+    if(dl!==lastDay){ html+='<div class="day-h">'+dl+'</div>'; lastDay=dl; }
+    var t=e.topicId?topicById(e.topicId):null;
+    html+='<div class="entry"><div class="head"><span class="kind">'+(KIND_LABEL[e.kind]||e.kind)+'</span>'
+      +(t?'<span class="topic-name">'+esc(t.title)+'</span>':"")
+      +'<span class="when">'+fmtWhen(e.createdAt)+(e.editedAt?' · נערך':"")+'</span></div>'
+      + chainHTML(e)
+      +'<div class="entry-actions">'
+      +'<button class="btn soft" onclick="openEditEntry(\''+e.id+'\')">עריכת התיעוד</button>'
+      +'<button class="btn danger" onclick="askDeleteEntry(\''+e.id+'\')">מחיקה</button>'
+      +'</div></div>';
+  });
+  return html;
+}
+/* ---------- עריכה ומחיקה של תיעוד ---------- */
+function entryById(id){ for(var i=0;i<S.entries.length;i++) if(S.entries[i].id===id) return S.entries[i]; return null; }
+function askDeleteEntry(id){
+  var e=entryById(id); if(!e) return;
+  var snippet=(e.case||e.opinionFeeling||e.note||e.purpose||"").slice(0,80);
+  confirmModal("למחוק את התיעוד?",
+    (KIND_LABEL[e.kind]||"תיעוד")+" מ"+fmtWhen(e.createdAt)
+    +(snippet? ": ״"+esc(snippet)+(snippet.length>=80?"…":"")+"״" : "")
+    +"<br>התיעוד יימחק מהמכשיר. מיד אחרי המחיקה אפשר עוד לבטל אותה.",
+    "כן, למחוק", function(){ doDeleteEntry(id); });
+}
+function doDeleteEntry(id){
+  var idx=-1, copy=null;
+  S.entries.forEach(function(e,i){ if(e.id===id){ idx=i; copy=JSON.parse(JSON.stringify(e)); } });
+  if(!copy) return;
+  S.entries.splice(idx,1); save();
+  go(view==="editEntry" ? "journal" : view);
+  showBanner("התיעוד נמחק","אם זו הייתה טעות, אפשר להחזיר אותו עכשיו.",
+    "ביטול המחיקה", function(){
+      if(!entryById(id)) S.entries.splice(Math.min(idx,S.entries.length),0,copy);
+      save(); render();
+      showBanner("הוחזר","התיעוד חזר ליומן.");
+    });
+}
+var editingEntryId=null;
+var ENTRY_FIELDS=[
+  ["case","המקרה","מה קרה, בקצרה…"],
+  ["opinionFeeling","מה דעתי — איך צריך להרגיש","זו דעתי עכשיו, לא האידיאל…"],
+  ["opinionReaction","מה דעתי — איך צריך להגיב","התגובה שהדעה דורשת…"],
+  ["whoSaid","מי אמר","מי אמר שככה צריך…"],
+  ["alternativeOpinion","דעה אחרת","אפשר גם לחשוב ש…"],
+  ["whatIWant","מה אני רוצה","מפה זה תלוי רק בי. אני רוצה…"],
+  ["regretMore","על מה אתחרט יותר","אתחרט יותר אם…"],
+  ["willStick","בדיקת רצון — הצד הדביק","מה אני נאחז בו…"],
+  ["willRelease","בדיקת רצון — הצד המשחרר","מה מרגיש כמו שחרור…"],
+  ["decision","מה עשיתי / אעשה עכשיו","עכשיו אני…"],
+  ["purpose","תכלית הרגש","הרגש רוצה ש…"],
+  ["note","הערה","מה שרוצים לשמור…"]
+];
+function entryFieldKeys(e){
+  var base = e.kind==="flow" ? ["case","opinionFeeling","opinionReaction","whoSaid","alternativeOpinion","whatIWant","regretMore","willStick","willRelease","decision"]
+    : e.kind==="quick" ? ["case","opinionFeeling","opinionReaction"]
+    : e.kind==="purpose" ? ["case","purpose"]
+    : ["note"];
+  ENTRY_FIELDS.forEach(function(f){
+    if(base.indexOf(f[0])<0 && e[f[0]]) base.push(f[0]);
+  });
+  return base;
+}
+function openEditEntry(id){ editingEntryId=id; go("editEntry"); }
+function vEditEntry(){
+  var e=entryById(editingEntryId);
+  if(!e) return '<div class="card empty"><div class="big">התיעוד כבר לא כאן</div>'
+    +'<div class="btn-row"><button class="btn" onclick="go(\'journal\')">חזרה ליומן</button></div></div>';
+  var keys=entryFieldKeys(e);
+  var html='<button class="btn ghost" onclick="go(\'journal\')">→ חזרה ליומן</button>'
+    +'<h1 class="title" style="margin-top:14px">עריכת תיעוד</h1>'
+    +'<p class="subtitle">'+(KIND_LABEL[e.kind]||"תיעוד")+' · '+fmtWhen(e.createdAt)
+    +'. אפשר לשנות כל מילה — זה שלך.</p><div class="card">';
+  html+='<label class="f" for="ee-topic">שייך לנושא</label><select id="ee-topic">'
+    +'<option value=""'+(!e.topicId?" selected":"")+'>בלי נושא</option>'
+    +S.topics.map(function(t){
+        return '<option value="'+t.id+'"'+(e.topicId===t.id?" selected":"")+'>'+esc(t.title)+'</option>';
+      }).join("")+'</select>';
+  ENTRY_FIELDS.forEach(function(f){
+    if(keys.indexOf(f[0])<0) return;
+    var label = (e.kind==="purpose" && f[0]==="case") ? "הרגש והסיבה שלו" : f[1];
+    html+='<label class="f" for="ee-'+f[0]+'">'+label+'</label>'
+      +'<textarea id="ee-'+f[0]+'" placeholder="'+esc(f[2])+'">'+esc(e[f[0]]||"")+'</textarea>';
+    if(f[0]==="alternativeOpinion"){
+      html+='<label class="f" for="ee-noalt">אם לא נמצאה דעה אחרת</label>'
+        +'<select id="ee-noalt"><option value=""'+(!e.noAlternative?" selected":"")+'>יש דעה אחרת (או עוד לא חיפשתי)</option>'
+        +'<option value="yes"'+(e.noAlternative?" selected":"")+'>לא מצאתי דעה אחרת — וזה ממצא</option></select>';
+    }
+  });
+  if(e.kind==="purpose"){
+    html+='<label class="f" for="ee-purposeAnswer">האם ישיג את התכלית כראוי?</label>'
+      +'<select id="ee-purposeAnswer">'
+      +["","כן, כראוי","לא ככה","לא בטוח"].map(function(o){
+          return '<option value="'+esc(o)+'"'+((e.purposeAnswer||"")===o?" selected":"")+'>'+(o||"עוד לא עניתי")+'</option>';
+        }).join("")+'</select>';
+  }
+  html+='<div class="btn-row"><button class="btn" onclick="saveEntryEdit()">שמירת השינויים</button>'
+    +'<button class="btn ghost" onclick="go(\'journal\')">ביטול</button></div></div>'
+    +'<div class="danger-zone"><h3>מחיקת התיעוד</h3>'
+    +'<p class="muted small">אם התיעוד הזה לא צריך להיות כאן, אפשר למחוק אותו. תתבקש אישור, ומיד אחרי המחיקה אפשר עוד לבטל אותה.</p>'
+    +'<div class="btn-row"><button class="btn danger" onclick="askDeleteEntry(\''+e.id+'\')">מחיקת התיעוד…</button></div></div>';
+  return html;
+}
+function saveEntryEdit(){
+  var e=entryById(editingEntryId); if(!e) return;
+  entryFieldKeys(e).forEach(function(k){
+    var el=document.getElementById("ee-"+k);
+    if(el) e[k]=el.value.trim();
+  });
+  var topicEl=document.getElementById("ee-topic");
+  e.topicId = topicEl && topicEl.value ? topicEl.value : null;
+  var noAlt=document.getElementById("ee-noalt");
+  if(noAlt){
+    e.noAlternative = noAlt.value==="yes";
+    if(e.noAlternative) e.alternativeOpinion="";
+    else if(e.alternativeOpinion) e.noAlternative=false;
+  }
+  var pa=document.getElementById("ee-purposeAnswer");
+  if(pa) e.purposeAnswer=pa.value;
+  e.editedAt=Date.now();
+  save(); go("journal");
+  showBanner("נשמר","התיעוד עודכן במילים שלך.");
+}
+
+/* ================= המסילה שלי ================= */
+function vProgress(){
+  var L=LAYERS[S.layer-1];
+  var flows=S.entries.filter(function(e){ return e.kind==="flow"; }).length;
+  var alts=S.entries.filter(function(e){ return e.alternativeOpinion; }).length;
+  var chalals=S.practices.filter(function(p){ return p.kind==="chalal"; }).length;
+  var html='<h1 class="title">המסילה שלי</h1><p class="subtitle">ההתקדמות שייכת לך, לא לנושא. בלי ציונים, בלי רצפים — רק תמונה אמיתית.</p>';
+  html+='<div class="card"><h2>שכבה '+S.layer+': '+L.name+'</h2><p class="muted">'+L.desc+'</p>'
+    +railHTML(S.layer)
+    +'<div class="btn-row">'
+    +(S.layer>1?'<button class="btn ghost" onclick="setLayer('+(S.layer-1)+')">לחזור שכבה</button>':"")
+    +(S.layer<LAYERS.length?'<button class="btn" onclick="setLayer('+(S.layer+1)+')">לעלות ל״'+LAYERS[S.layer].name+'״</button>':"")
+    +'</div><p class="muted small">הכלי יציע לעלות כשיראה תרגול — אבל ההחלטה תמיד שלך, גם בלי הצעה.</p></div>';
+  html+='<div class="stat-row">'
+    +'<div class="stat"><div class="n">'+S.entries.length+'</div><div class="l">תיעודים</div></div>'
+    +'<div class="stat"><div class="n">'+flows+'</div><div class="l">תהליכים</div></div>'
+    +'<div class="stat"><div class="n">'+alts+'</div><div class="l">דעות אחרות שנמצאו</div></div>'
+    +'<div class="stat"><div class="n">'+chalals+'</div><div class="l">חלל פנוי</div></div></div>';
+  /* תיעוד ישן להשוואה */
+  var old=S.entries.filter(function(e){ return e.opinionFeeling; })
+    .sort(function(a,b){ return a.createdAt-b.createdAt; })[0];
+  if(old && Date.now()-old.createdAt>3*86400000){
+    html+='<div class="card"><h3>מה דעתך היום?</h3><p class="muted small">'+fmtWhen(old.createdAt)+' כתבת:</p>'
+      +chainHTML(old)
+      +'<button class="btn soft" onclick="go(\'quick\')">לשאול שוב עכשיו</button></div>';
+  }
+  html+='<div class="card"><h3>השכבות</h3>'+LAYERS.map(function(x){
+    return '<div class="switch-row"><div class="tx"><b>'+x.n+'. '+x.name+'</b>'
+      +(x.n===S.layer?' <span class="muted small">— כאן אני עכשיו</span>':"")
+      +'<div class="muted small">'+x.desc+'</div></div></div>';
+  }).join("")+'</div>';
+  if(S.topics.length){
+    html+='<div class="card"><h3>זירות התרגול</h3>'
+      +'<p class="muted small">כל נושא אפשר לערוך או למחוק — המידע שלך.</p>'
+      +S.topics.map(function(t){
+      return '<div class="switch-row"><div class="tx"><b>'+esc(t.title)+'</b>'
+        +'<div class="muted small">'+topicCount(t.id)+' תיעודים</div></div>'
+        +'<button class="mini-btn" style="box-shadow:none" onclick="openEditTopic(\''+t.id+'\',\'progress\')">עריכה</button>'
+        +'<button class="mini-btn danger" style="box-shadow:none" onclick="openDeleteTopic(\''+t.id+'\')">מחיקה</button></div>';
+    }).join("")+'</div>';
+  }
+  return html;
+}
+/* ================= הגדרות: תזכורות + גיבוי ================= */
+function notifSupported(){ return "Notification" in window; }
+function vSettings(){
+  var perm = notifSupported()? Notification.permission : "unsupported";
+  var html='<h1 class="title">הגדרות</h1><p class="subtitle">תזכורות עדינות וגיבוי מאובטח. הכול נשאר אצלך.</p>';
+
+  html+='<div class="card"><h2>תזכורות יומיות</h2>'
+    +'<p class="muted small">הזמנה, לא חובה. התזכורת מגיעה כשהכלי פתוח בדפדפן; '
+    +'באייפון, התראות כאלה דורשות התקנה למסך הבית (שיתוף ← הוספה למסך הבית) ואישור התראות.</p>';
+  S.reminders.forEach(function(r){
+    html+='<div class="rem-row"><span class="tm">'+esc(r.time)+'</span>'
+      +'<span style="flex:1">'+esc(r.label)+'</span>'
+      +'<span class="switch"><input type="checkbox" '+(r.on?"checked":"")+' aria-label="הפעלת תזכורת" onchange="toggleReminder(\''+r.id+'\',this.checked)"><span class="tr"></span></span>'
+      +'<button class="mini-btn" style="box-shadow:none;padding:8px 13px" onclick="editReminder(\''+r.id+'\')">עריכה</button>'
+      +'<button class="mini-btn danger" style="box-shadow:none;padding:8px 13px" onclick="deleteReminder(\''+r.id+'\')">מחיקה</button></div>';
+  });
+  var editingRem=null;
+  S.reminders.forEach(function(r){ if(r.id===editingReminderId) editingRem=r; });
+  html+='<label class="f" for="rem-time">'+(editingRem?"עריכת תזכורת":"תזכורת חדשה")+'</label>'
+    +'<div style="display:flex;gap:10px;flex-wrap:wrap"><input type="time" id="rem-time" value="'+(editingRem?esc(editingRem.time):"08:00")+'" style="flex:0 1 150px">'
+    +'<input type="text" id="rem-label" placeholder="ניסוח עדין, למשל: רגע למה דעתי?" value="'+(editingRem?esc(editingRem.label):"")+'" style="flex:1 1 200px"></div>'
+    +'<div class="btn-row"><button class="btn soft" onclick="saveReminder()">'+(editingRem?"שמירת השינוי":"להוסיף תזכורת")+'</button>'
+    +(editingRem?'<button class="btn ghost" onclick="editingReminderId=null;render()">ביטול העריכה</button>':"")
+    +'</div>'
+    +'<div class="switch-row"><div class="tx"><b>בלי תזכורות בשבת</b>'
+    +'<div class="muted small">משישי אחר הצהריים עד מוצאי שבת (בקירוב, בלי חישוב זמנים מדויק) הכלי שקט.</div></div>'
+    +'<span class="switch"><input type="checkbox" '+(S.shabbatGuard?"checked":"")+' aria-label="בלי תזכורות בשבת" onchange="S.shabbatGuard=this.checked;save()"><span class="tr"></span></span></div>'
+    +'<div class="btn-row">';
+  if(perm==="granted") html+='<span class="notice" style="flex:1;margin:0">התראות הדפדפן מאושרות ✓</span>';
+  else if(perm==="denied") html+='<span class="notice" style="flex:1;margin:0">התראות חסומות בדפדפן. אפשר לאשר בהגדרות הדפדפן; בינתיים תזכורת תופיע בתוך הכלי כשהוא פתוח.</span>';
+  else if(perm==="unsupported") html+='<span class="notice" style="flex:1;margin:0">הדפדפן הזה לא תומך בהתראות. תזכורת תופיע בתוך הכלי כשהוא פתוח.</span>';
+  else html+='<button class="btn" onclick="askNotifications()">לאשר התראות בדפדפן</button>';
+  html+='</div></div>';
+
+  html+='<div class="card"><h2>גיבוי מאובטח</h2>'
+    +'<p class="muted small">ייצוא מוצפן בסיסמה (AES-GCM) לקובץ אחד. אפשר לשמור אותו ב־iCloud Drive, Google Drive או בכל מקום — '
+    +'הקובץ מוצפן, והסיסמה רק אצלך. בלי שרת ובלי חשבון. אם הסיסמה תישכח, אי אפשר לשחזר את הגיבוי.</p>'
+    +'<label class="f" for="bk-pass">סיסמה לגיבוי</label>'
+    +'<input type="password" id="bk-pass" autocomplete="new-password" placeholder="סיסמה חזקה שתזכור">'
+    +'<label class="f" for="bk-pass2">שוב, לוודא</label>'
+    +'<input type="password" id="bk-pass2" autocomplete="new-password" placeholder="אותה סיסמה">'
+    +'<div class="btn-row"><button class="btn" onclick="exportBackup()">ייצוא גיבוי מוצפן</button></div>'
+    +'<hr style="border:none;border-top:1px solid var(--line);margin:20px 0">'
+    +'<label class="f" for="imp-file">ייבוא מגיבוי</label>'
+    +'<input type="file" id="imp-file" accept=".json,application/json" style="width:100%;padding:10px 0">'
+    +'<label class="f" for="imp-pass">סיסמת הגיבוי</label>'
+    +'<input type="password" id="imp-pass" autocomplete="current-password" placeholder="הסיסמה שבה הוצפן הקובץ">'
+    +'<div class="btn-row"><button class="btn soft" onclick="importBackup()">ייבוא ושחזור</button></div>'
+    +'<p class="muted small">שחזור מחליף את הנתונים במכשיר הזה בנתונים שבקובץ.</p></div>';
+
+  html+='<div class="card"><h2>הנתונים שלי</h2>'
+    +'<p class="muted small">'+S.topics.length+' נושאים · '+S.entries.length+' תיעודים · שכבה '+S.layer+' ('+LAYERS[S.layer-1].name+'). '
+    +'הכול שמור רק בדפדפן הזה, והכול שלך: כל נושא וכל תיעוד אפשר לערוך או למחוק בכל רגע. '
+    +'מחיקת נתוני הדפדפן תמחק גם אותם — לכן כדאי גיבוי מדי פעם.</p>';
+  if(S.topics.length){
+    html+='<h3 style="margin-top:16px">הנושאים שלי</h3>'+S.topics.map(function(t){
+      return '<div class="switch-row"><div class="tx"><b>'+esc(t.title)+'</b>'
+        +'<div class="muted small">'+topicCount(t.id)+' תיעודים</div></div>'
+        +'<button class="mini-btn" style="box-shadow:none" onclick="openEditTopic(\''+t.id+'\',\'settings\')">עריכה</button>'
+        +'<button class="mini-btn danger" style="box-shadow:none" onclick="openDeleteTopic(\''+t.id+'\')">מחיקה</button></div>';
+    }).join("");
+  }
+  html+='<div class="btn-row"><button class="btn soft" onclick="go(\'journal\')">עריכה ומחיקה של תיעודים ביומן</button></div>'
+    +'<div class="danger-zone" style="margin-bottom:0"><h3>מחיקת כל הנתונים</h3>'
+    +'<p class="muted small">מוחק מהמכשיר הזה את כל הנושאים, התיעודים וההגדרות, וחוזר להתחלה נקייה. '
+    +'אם יש גיבוי מוצפן, אפשר לשחזר ממנו אחר כך. בלי גיבוי אין דרך חזרה.</p>'
+    +'<div class="btn-row"><button class="btn danger" onclick="wipeAll()">מחיקת כל הנתונים מהמכשיר…</button></div></div></div>';
+  return html;
+}
+function toggleReminder(id,on){
+  S.reminders.forEach(function(r){ if(r.id===id) r.on=on; }); save();
+}
+var editingReminderId=null;
+function editReminder(id){
+  editingReminderId=id; render();
+  var el=document.getElementById("rem-time");
+  if(el) el.scrollIntoView({block:"center"});
+}
+function deleteReminder(id){
+  var idx=-1, copy=null;
+  S.reminders.forEach(function(r,i){ if(r.id===id){ idx=i; copy=JSON.parse(JSON.stringify(r)); } });
+  if(!copy) return;
+  if(editingReminderId===id) editingReminderId=null;
+  S.reminders.splice(idx,1); save(); render();
+  showBanner("התזכורת נמחקה","״"+copy.label+"״ ("+copy.time+") כבר לא תופיע.",
+    "ביטול המחיקה", function(){
+      S.reminders.splice(Math.min(idx,S.reminders.length),0,copy);
+      save(); render();
+      showBanner("הוחזרה","התזכורת חזרה למקומה.");
+    });
+}
+function saveReminder(){
+  var time=document.getElementById("rem-time").value;
+  var label=document.getElementById("rem-label").value.trim()||"רגע למה דעתי?";
+  if(!time){ showBanner("רגע","בחר שעה לתזכורת."); return; }
+  var existing=null;
+  S.reminders.forEach(function(r){ if(r.id===editingReminderId) existing=r; });
+  if(existing){ existing.time=time; existing.label=label; editingReminderId=null; }
+  else S.reminders.push({id:uid(),time:time,label:label,on:true});
+  S.reminders.sort(function(a,b){ return a.time<b.time?-1:1; });
+  save(); render();
+  if(existing) showBanner("התזכורת עודכנה",time+" — "+label);
+}
+function askNotifications(){
+  if(!notifSupported()) return;
+  Notification.requestPermission().then(function(){ render(); });
+}
+function isShabbatNow(){
+  if(!S.shabbatGuard) return false;
+  var d=new Date(), day=d.getDay();
+  if(day===6) return true;                 /* שבת */
+  if(day===5 && d.getHours()>=15) return true; /* שישי אחר הצהריים, בקירוב */
+  return false;
+}
+function checkReminders(){
+  if(isShabbatNow()) return;
+  var now=new Date();
+  var hhmm=("0"+now.getHours()).slice(-2)+":"+("0"+now.getMinutes()).slice(-2);
+  S.reminders.forEach(function(r){
+    if(!r.on || r.time!==hhmm) return;
+    var key=r.id+"@"+todayKey(now);
+    if(S.notified[key]) return;
+    S.notified[key]=1; save();
+    if(notifSupported() && Notification.permission==="granted"){
+      try{ new Notification("במסילה נעלה",{body:r.label}); }catch(e){}
+    }
+    showBanner("תזכורת עדינה", r.label);
+  });
+}
+
+/* ---------- גיבוי מוצפן: PBKDF2 + AES-GCM ---------- */
+function b64(buf){
+  var bytes=new Uint8Array(buf), s="";
+  for(var i=0;i<bytes.length;i+=8192) s+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));
+  return btoa(s);
+}
+function unb64(str){
+  var bin=atob(str), bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+  return bytes;
+}
+function deriveKey(password,salt){
+  return crypto.subtle.importKey("raw",new TextEncoder().encode(password),"PBKDF2",false,["deriveKey"])
+    .then(function(base){
+      return crypto.subtle.deriveKey(
+        {name:"PBKDF2",salt:salt,iterations:210000,hash:"SHA-256"},
+        base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+    });
+}
+function exportBackup(){
+  var p1=document.getElementById("bk-pass").value;
+  var p2=document.getElementById("bk-pass2").value;
+  if(p1.length<6){ showBanner("סיסמה קצרה","בחר סיסמה של 6 תווים לפחות — היא כל ההגנה על הקובץ."); return; }
+  if(p1!==p2){ showBanner("הסיסמאות לא זהות","נסה שוב, לאט."); return; }
+  var salt=crypto.getRandomValues(new Uint8Array(16));
+  var iv=crypto.getRandomValues(new Uint8Array(12));
+  deriveKey(p1,salt).then(function(key){
+    var plain=new TextEncoder().encode(JSON.stringify(S));
+    return crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,plain);
+  }).then(function(cipher){
+    var file={app:"bamesila-naale",version:1,exportedAt:new Date().toISOString(),
+      kdf:"PBKDF2-SHA256",iterations:210000,salt:b64(salt),iv:b64(iv),data:b64(cipher)};
+    var blob=new Blob([JSON.stringify(file,null,2)],{type:"application/json"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="bamesila-naale-backup-"+todayKey()+".json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); },4000);
+    showBanner("הגיבוי יוצא","שמור את הקובץ איפה שנוח — iCloud Drive, Google Drive, מייל לעצמך. הוא מוצפן; הסיסמה רק אצלך.");
+  }).catch(function(){ showBanner("משהו השתבש","הייצוא נכשל. נסה שוב."); });
+}
+function importBackup(){
+  var fileEl=document.getElementById("imp-file");
+  var pass=document.getElementById("imp-pass").value;
+  if(!fileEl.files || !fileEl.files[0]){ showBanner("רגע","בחר קובץ גיבוי."); return; }
+  if(!pass){ showBanner("רגע","הכנס את סיסמת הגיבוי."); return; }
+  confirmModal("לשחזר מהגיבוי?",
+    "השחזור יחליף את כל הנתונים במכשיר הזה ("+S.topics.length+" נושאים ו־"+S.entries.length+" תיעודים) בנתונים שבקובץ.",
+    "כן, לשחזר", function(){ doImportBackup(fileEl.files[0],pass); });
+}
+function doImportBackup(file,pass){
+  file.text().then(function(text){
+    var file=JSON.parse(text);
+    if(file.app!=="bamesila-naale" || !file.data) throw new Error("not ours");
+    return deriveKey(pass,unb64(file.salt)).then(function(key){
+      return crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(file.iv)},key,unb64(file.data));
+    });
+  }).then(function(plain){
+    var data=JSON.parse(new TextDecoder().decode(plain));
+    if(!data.topics || !data.entries) throw new Error("bad data");
+    S=Object.assign(defaultState(),data); save(); go("home");
+    showBanner("שוחזר","הנתונים מהגיבוי כאן. ברוך שובך למסילה.");
+  }).catch(function(){
+    showBanner("לא הצלחנו לפתוח","סיסמה שגויה או קובץ לא תקין. שום דבר לא נמחק.");
+  });
+}
+function wipeAll(){
+  confirmModal("למחוק את כל הנתונים?",
+    "יימחקו מהמכשיר הזה: "+S.topics.length+" נושאים, "+S.entries.length+" תיעודים, התזכורות וההגדרות. "
+    +"אם שמרת גיבוי מוצפן אפשר לשחזר ממנו; בלי גיבוי אין דרך חזרה.",
+    "כן, למחוק הכול", function(){
+      S=defaultState(); editingReminderId=null; save(); go("home");
+      showBanner("נמחק","התחלה נקייה. המסילה מחכה.");
+    });
+}
+
+/* ================= באנר ================= */
+var bannerTimer=null, bannerAction=null;
+function showBanner(title,body,actionLabel,actionFn){
+  bannerAction=actionFn||null;
+  var slot=document.getElementById("banner-slot");
+  slot.innerHTML='<div class="banner" role="status"><div class="t">'+esc(title)+'</div>'
+    +'<div class="muted">'+esc(body)+'</div>'
+    +'<div class="btn-row">'
+    +(actionLabel?'<button class="btn" onclick="runBannerAction()">'+esc(actionLabel)+'</button>':"")
+    +'<button class="btn soft" onclick="hideBanner()">בסדר</button></div></div>';
+  clearTimeout(bannerTimer);
+  bannerTimer=setTimeout(hideBanner,actionLabel?15000:9000);
+}
+function runBannerAction(){ var f=bannerAction; hideBanner(); if(f) f(); }
+function hideBanner(){ bannerAction=null; document.getElementById("banner-slot").innerHTML=""; }
+
+/* ================= התחלה ================= */
+render();
+checkReminders();
+setInterval(checkReminders,30000);
+</script>
+</body>
+</html>
