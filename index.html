@@ -8,7 +8,7 @@
 <title>במסילה נעלה — ליווי יומי לתיקון המידות</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#faf3e7; --bg2:#f4e8d3; --card:#fffaf0; --card2:#fdf3df;
@@ -267,8 +267,11 @@ mark{background:var(--gold2);color:inherit;border-radius:3px;padding:0 2px}
 .reader-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
 .reader-tools .sp{flex:1}
 .font-btn{min-width:52px;padding:10px 14px;font-weight:800}
-.reader-body{max-width:65ch;margin:0 auto;font-family:"Frank Ruhl Libre",serif;line-height:1.9}
-.reader-body p{margin:0 0 1em}
+.reader-body{max-width:62ch;margin:0 auto;font-family:"Assistant","Heebo",system-ui,sans-serif;line-height:2.05;letter-spacing:.01em}
+.reader-body.font-heebo{font-family:"Heebo",system-ui,sans-serif}
+.reader-body.font-frank{font-family:"Frank Ruhl Libre",serif;line-height:1.95}
+.reader-body h2,.reader-body h3{font-family:inherit;font-weight:700}
+.reader-body p{margin:0 0 1.15em}
 .reader-body ol,.reader-body ul{margin:0 0 1em;padding-inline-start:1.4em}
 .reader-body li{margin-bottom:.45em}
 .reader-body blockquote{margin:0 0 1em;padding:4px 16px;border-inline-start:4px solid var(--gold);color:var(--ink2)}
@@ -497,6 +500,7 @@ function normalizeState(){
   if(!Array.isArray(S.bookmarks)) S.bookmarks=[];
   if(!S.reading || typeof S.reading!=="object") S.reading={};
   if(!(S.reading.fontScale>=0.8&&S.reading.fontScale<=1.5)) S.reading.fontScale=1;
+  if(["assistant","heebo","frank"].indexOf(S.reading.font)<0) S.reading.font="assistant";
   if(!S.reading.read || typeof S.reading.read!=="object") S.reading.read={};
   if(!Array.isArray(S.topics)) S.topics=[];
   if(!Array.isArray(S.entries)) S.entries=[];
@@ -2100,6 +2104,10 @@ function setFontScale(delta){
   S.reading.fontScale=Math.max(0.8,Math.min(1.5,v));
   save(); render();
 }
+function setReaderFont(font){
+  if(["assistant","heebo","frank"].indexOf(font)<0) return;
+  S.reading.font=font; save(); render();
+}
 function toggleRead(n,layer){
   var k=readKey(n,layer);
   if(S.reading.read[k]) delete S.reading.read[k];
@@ -2229,6 +2237,9 @@ function vLesson(){
   html+='<div class="reader-tools">'
     +'<button class="btn soft font-btn" onclick="setFontScale(-0.1)" aria-label="הקטנת גודל האותיות">A−</button>'
     +'<button class="btn soft font-btn" onclick="setFontScale(0.1)" aria-label="הגדלת גודל האותיות">A+</button>'
+    +[["assistant","אסיסטנט"],["heebo","היבו"],["frank","פרנק"]].map(function(f){
+        return '<button class="btn '+(S.reading.font===f[0]?"":"soft")+'" onclick="setReaderFont(\''+f[0]+'\')" aria-pressed="'+(S.reading.font===f[0])+'" aria-label="גופן קריאה '+f[1]+'">'+f[1]+'</button>';
+      }).join("")
     +'<span class="sp"></span>'
     +'<button class="btn '+(isRead?"soft":"")+'" onclick="toggleRead('+lesson.n+',\''+curLayer+'\')" aria-pressed="'+isRead+'">'
     +(isRead?"✓ נקרא — לחץ לביטול":"סמן כנקרא")+"</button></div>";
@@ -2243,7 +2254,7 @@ function vLesson(){
       }).join("")+"</nav>";
   }
 
-  html+='<div class="reader-body" style="font-size:'+Math.round(19*S.reading.fontScale)+'px">';
+  html+='<div class="reader-body font-'+S.reading.font+'" style="font-size:'+Math.round(20*S.reading.fontScale)+'px">';
   sections.forEach(function(sec,i){
     var bm=findBookmark(lesson.n,curLayer,i);
     var bmTitle=sec.heading||("שיעור "+lesson.n+" — "+studyLayerLabel(curLayer));
