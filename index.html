@@ -246,6 +246,48 @@ button.stage-item{cursor:pointer}
 .funnel-fill{height:100%;background:linear-gradient(90deg,var(--gold2),var(--terra));border-radius:99px}
 @media(max-width:480px){.funnel-row{grid-template-columns:92px 1fr auto}.stage-label{font-size:10.5px}.stage-dot{width:28px;height:28px}}
 :focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+
+/* ---------- לימוד ---------- */
+.lesson-row{display:flex;gap:14px;align-items:center;width:100%;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px 18px;margin:10px 0;box-shadow:var(--shadow)}
+.lesson-row .num{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:var(--soft);color:var(--gold);display:grid;place-items:center;font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:19px}
+.lesson-row .grow{flex:1;min-width:0}
+.lesson-row .lt{font-family:"Frank Ruhl Libre",serif;font-size:20px;font-weight:700;line-height:1.3}
+.lesson-row .lm{color:var(--ink2);font-size:13.5px}
+.read-dots{display:flex;gap:5px;margin-top:5px}
+.read-dots i{width:9px;height:9px;border-radius:50%;border:1.8px solid var(--gold);display:block}
+.read-dots i.on{background:var(--olive);border-color:var(--olive)}
+.bm-row{display:flex;gap:10px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:8px 8px 8px 16px;margin:9px 0}
+.bm-row .grow{flex:1;min-width:0;text-align:right;background:none;border:none;padding:8px 0}
+.bm-row .bt{font-weight:700}
+.bm-row .bm{color:var(--ink2);font-size:13.5px}
+.search-result{display:block;width:100%;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 16px;margin:9px 0;box-shadow:var(--shadow)}
+.search-result .sm{color:var(--gold);font-size:13px;font-weight:700}
+.search-result .ss{color:var(--ink2);font-size:15px;margin-top:2px}
+mark{background:var(--gold2);color:inherit;border-radius:3px;padding:0 2px}
+.reader-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.reader-tools .sp{flex:1}
+.font-btn{min-width:52px;padding:10px 14px;font-weight:800}
+.reader-body{max-width:65ch;margin:0 auto;font-family:"Frank Ruhl Libre",serif;line-height:1.9}
+.reader-body p{margin:0 0 1em}
+.reader-body ol,.reader-body ul{margin:0 0 1em;padding-inline-start:1.4em}
+.reader-body li{margin-bottom:.45em}
+.reader-body blockquote{margin:0 0 1em;padding:4px 16px;border-inline-start:4px solid var(--gold);color:var(--ink2)}
+.reader-body table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92em}
+.reader-body th,.reader-body td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}
+.reader-body th{background:var(--card2)}
+.reader-sec{scroll-margin-top:18px}
+.sec-head{display:flex;align-items:center;gap:10px;margin:30px 0 8px}
+.sec-head h2,.sec-head h3{flex:1;margin:0;line-height:1.35}
+.sec-head h2{font-size:25px}.sec-head h3{font-size:21.5px}
+.bm-btn{flex:0 0 auto;background:none;border:1.5px solid var(--line);border-radius:12px;min-width:48px;min-height:48px;display:grid;place-items:center;color:var(--ink2)}
+.bm-btn.on{border-color:var(--gold);color:var(--gold);background:var(--soft)}
+.toc{background:var(--card2);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:16px 0}
+.toc h3{margin:0 0 8px}
+.toc button{display:block;width:100%;text-align:right;background:none;border:none;padding:9px 4px;color:var(--ink);border-bottom:1px solid var(--line);min-height:44px}
+.toc button:last-child{border-bottom:none}
+.toc button.lvl3{padding-inline-start:22px;color:var(--ink2)}
+.layer-seg{flex-wrap:wrap}
+.layer-seg button{flex:1 1 22%}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -301,6 +343,8 @@ var defaultState = function(){ return {
   ],
   shabbatGuard: true,
   howSeen: false,
+  bookmarks: [],
+  reading: {lastLesson:0,lastLayer:"full",lastSection:0,fontScale:1,read:{}},
   notified: {}
 };};
 
@@ -450,6 +494,10 @@ function howItWorksHTML(withDismiss){
 }
 function dismissHow(){ S.howSeen=true; save(); render(); }
 function normalizeState(){
+  if(!Array.isArray(S.bookmarks)) S.bookmarks=[];
+  if(!S.reading || typeof S.reading!=="object") S.reading={};
+  if(!(S.reading.fontScale>=0.8&&S.reading.fontScale<=1.5)) S.reading.fontScale=1;
+  if(!S.reading.read || typeof S.reading.read!=="object") S.reading.read={};
   if(!Array.isArray(S.topics)) S.topics=[];
   if(!Array.isArray(S.entries)) S.entries=[];
   if(!Array.isArray(S.practices)) S.practices=[];
@@ -477,15 +525,18 @@ var timers = [];
 function clearTimers(){ timers.forEach(clearInterval); timers=[]; }
 function go(v, arg){ clearTimers(); view=v; render(arg); window.scrollTo(0,0); }
 
+var BOOK_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-1.8-1.6-4.2-2.2-7-2.2v14.4c2.8 0 5.2.6 7 2.2 1.8-1.6 4.2-2.2 7-2.2V3.8c-2.8 0-5.2.6-7 2.2z"/><path d="M12 6v14.4"/></svg>';
 var NAV = [
   {v:"home", ic:"☀", t:"עכשיו"},
   {v:"journal", ic:"✎", t:"יומן"},
+  {v:"study", ic:BOOK_SVG, t:"לימוד"},
   {v:"progress", ic:"⌁", t:"המסילה שלי"},
   {v:"settings", ic:"⚙", t:"הגדרות"}
 ];
 function renderNav(){
   var el=document.getElementById("nav");
   var main = (view==="flow"||view==="quick"||view==="processSaved"||view==="topic"||view==="purpose"||view==="chalal"||view==="addTopic"||view==="distrac") ? "home"
+    : view==="lesson" ? "study"
     : view==="editEntry" ? "journal"
     : view==="editTopic" ? editReturn : view;
   el.innerHTML = '<div class="in">' + NAV.map(function(n){
@@ -504,6 +555,8 @@ function render(arg){
   else if(view==="purpose") app.innerHTML = vPurpose();
   else if(view==="chalal"){ app.innerHTML = vChalal(); initChalal(); }
   else if(view==="distrac") app.innerHTML = vDistrac();
+  else if(view==="study") app.innerHTML = vStudy();
+  else if(view==="lesson") app.innerHTML = vLesson();
   else if(view==="journal") app.innerHTML = vJournal();
   else if(view==="editEntry") app.innerHTML = vEditEntry();
   else if(view==="editTopic") app.innerHTML = vEditTopic();
@@ -1781,6 +1834,441 @@ function wipeAll(){
       showBanner("נמחק","התחלה נקייה. המסילה מחכה.");
     });
 }
+
+/* ================= לימוד — סיכומי הסדנה =================
+   הסיכומים מוגשים כקובץ מוצפן (summaries.enc, AES-GCM) ומופענחים
+   במכשיר רק אחרי הזנת סיסמת מנהל. הקוד ציבורי, התוכן מוגן. */
+var STUDY_LAYERS = [
+  {id:"paragraph", t:"פסקה"},
+  {id:"digest", t:"תמצות"},
+  {id:"full", t:"סיכום מלא"},
+  {id:"practice", t:"עבודה מעשית"}
+];
+var summariesState = "locked"; /* locked | unlocking | ready | error */
+var curLesson = 0, curLayer = "full", studyHighlight = "";
+
+function studyLayerLabel(id){
+  for(var i=0;i<STUDY_LAYERS.length;i++) if(STUDY_LAYERS[i].id===id) return STUDY_LAYERS[i].t;
+  return id;
+}
+var ADMIN_KEY_LS = "bamesila-naale-admin-key";
+var encPayload = null, encFetch = null, unlockError = "", triedStoredKey = false;
+
+function b64ToBytes(b64){
+  var bin = atob(b64), bytes = new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+function fetchEnc(){
+  if(encPayload) return Promise.resolve(encPayload);
+  if(!encFetch){
+    encFetch = fetch("summaries.enc").then(function(r){
+      if(!r.ok) throw new Error("fetch " + r.status);
+      return r.json();
+    }).then(function(j){ encPayload = j; return j; });
+  }
+  return encFetch;
+}
+function decryptWithKey(key){
+  return fetchEnc().then(function(enc){
+    return crypto.subtle.decrypt(
+      {name:"AES-GCM", iv:b64ToBytes(enc.iv)}, key, b64ToBytes(enc.data));
+  }).then(function(plain){
+    if(encPayload.compression === "gzip" && window.DecompressionStream){
+      var stream = new Blob([plain]).stream()
+        .pipeThrough(new DecompressionStream("gzip"));
+      return new Response(stream).arrayBuffer();
+    }
+    return plain;
+  }).then(function(buf){
+    window.BAMESILA_SUMMARIES = JSON.parse(new TextDecoder().decode(buf));
+    summariesState = "ready";
+    unlockError = "";
+  });
+}
+function deriveKey(password){
+  return fetchEnc().then(function(enc){
+    return crypto.subtle.importKey("raw", new TextEncoder().encode(password),
+      "PBKDF2", false, ["deriveKey"]).then(function(base){
+      return crypto.subtle.deriveKey(
+        {name:"PBKDF2", salt:b64ToBytes(enc.salt),
+         iterations:enc.iterations, hash:"SHA-256"},
+        base, {name:"AES-GCM", length:256}, true, ["decrypt"]);
+    });
+  });
+}
+function ensureSummaries(){
+  if(window.BAMESILA_SUMMARIES){ summariesState="ready"; return; }
+  if(summariesState==="unlocking") return;
+  fetchEnc().catch(function(){});
+  if(!triedStoredKey){
+    triedStoredKey = true;
+    var stored = null;
+    try{ stored = localStorage.getItem(ADMIN_KEY_LS); }catch(e){}
+    if(stored){
+      summariesState = "unlocking";
+      crypto.subtle.importKey("jwk", JSON.parse(stored),
+        {name:"AES-GCM", length:256}, true, ["decrypt"])
+      .then(decryptWithKey)
+      .catch(function(){
+        try{ localStorage.removeItem(ADMIN_KEY_LS); }catch(e){}
+        summariesState = "locked";
+      })
+      .then(function(){ if(view==="study"||view==="lesson") render(); });
+      return;
+    }
+  }
+  summariesState = "locked";
+}
+function unlockSummaries(){
+  var input = document.getElementById("admin-pass");
+  var remember = document.getElementById("admin-remember");
+  var password = input ? input.value : "";
+  if(!password){ unlockError = "יש להזין סיסמה."; render(); return; }
+  summariesState = "unlocking"; unlockError = ""; render();
+  deriveKey(password).then(function(key){
+    return decryptWithKey(key).then(function(){
+      if(remember && remember.checked){
+        return crypto.subtle.exportKey("jwk", key).then(function(jwk){
+          try{ localStorage.setItem(ADMIN_KEY_LS, JSON.stringify(jwk)); }catch(e){}
+        });
+      }
+    });
+  }).catch(function(){
+    summariesState = "locked";
+    unlockError = "הסיסמה שגויה, או שהקובץ לא נטען. אפשר לנסות שוב.";
+  }).then(function(){ render(); });
+}
+function lockSummaries(){
+  try{ localStorage.removeItem(ADMIN_KEY_LS); }catch(e){}
+  delete window.BAMESILA_SUMMARIES;
+  summariesState = "locked"; unlockError = ""; triedStoredKey = true;
+  go("study");
+}
+function lockedHTML(){
+  if(summariesState==="unlocking"){
+    return '<div class="card empty"><div class="big">פותח את הסיכומים…</div>'
+      +'<p>רגע אחד.</p></div>';
+  }
+  return '<section class="card"><h2>גישת מנהל</h2>'
+    +'<p class="muted" style="margin:0">סיכומי הסדנה מוגנים בסיסמה. הזינו את סיסמת המנהל כדי לפתוח אותם במכשיר הזה.</p>'
+    +'<label class="f" for="admin-pass">סיסמת מנהל</label>'
+    +'<input type="password" id="admin-pass" autocomplete="current-password" '
+    +'onkeydown="if(event.key===\'Enter\')unlockSummaries()">'
+    +(unlockError?'<p role="alert" style="color:var(--terra);font-weight:600;margin:10px 0 0">'+esc(unlockError)+'</p>':"")
+    +'<label style="display:flex;gap:10px;align-items:center;margin:14px 0 0;min-height:44px">'
+    +'<input type="checkbox" id="admin-remember" checked style="width:22px;height:22px">'
+    +'<span>זכור במכשיר הזה</span></label>'
+    +'<div class="btn-row"><button class="btn" onclick="unlockSummaries()">פתיחת הסיכומים</button></div>'
+    +'</section>';
+}
+function retrySummaries(){ summariesState="locked"; ensureSummaries(); render(); }
+function lessonByN(n){
+  var L=window.BAMESILA_SUMMARIES||[];
+  for(var i=0;i<L.length;i++) if(L[i].n===n) return L[i];
+  return null;
+}
+function lessonSections(lesson,layer){
+  if(!lesson) return [];
+  if(layer==="paragraph") return [{level:2,heading:"פסקה אחת — מהות השיעור",body:lesson.paragraph}];
+  if(layer==="digest") return lesson.digest||[];
+  if(layer==="full") return lesson.full||[];
+  if(layer==="practice") return lesson.practice ? (lesson.practice.sections||[]) : [];
+  return [];
+}
+function lessonLayers(lesson){
+  return STUDY_LAYERS.filter(function(l){ return l.id!=="practice" || !!lesson.practice; });
+}
+function readKey(n,layer){ return n+"_"+layer; }
+function lessonReadCount(lesson){
+  var c=0;
+  lessonLayers(lesson).forEach(function(l){ if(S.reading.read[readKey(lesson.n,l.id)]) c++; });
+  return c;
+}
+
+/* --- מרנדר Markdown קטן ובטוח: escape קודם, אחר כך עיצוב --- */
+function mdInline(text,highlight){
+  var h=esc(text);
+  h=h.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
+  h=h.replace(/(^|[^*])\*([^*\n]+)\*/g,"$1<em>$2</em>");
+  h=h.replace(/`([^`]+)`/g,"<code>$1</code>");
+  if(highlight){
+    var q=esc(highlight).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+    if(q) h=h.replace(new RegExp("("+q+")","g"),"<mark>$1</mark>");
+  }
+  return h;
+}
+function mdToHTML(md,highlight){
+  if(!md) return "";
+  var blocks=String(md).split(/\n\s*\n/), out=[];
+  blocks.forEach(function(block){
+    var lines=block.split("\n").filter(function(l){ return l.trim()!==""; });
+    if(!lines.length) return;
+    var isTable=lines.length>=2 && /^\s*\|/.test(lines[0]) && /^\s*\|[\s:|-]+\|?\s*$/.test(lines[1]);
+    if(isTable){
+      var cells=function(l){ return l.trim().replace(/^\||\|$/g,"").split("|").map(function(c){ return c.trim(); }); };
+      var html='<div style="overflow-x:auto"><table><thead><tr>'
+        +cells(lines[0]).map(function(c){ return "<th>"+mdInline(c,highlight)+"</th>"; }).join("")
+        +"</tr></thead><tbody>";
+      for(var i=2;i<lines.length;i++){
+        html+="<tr>"+cells(lines[i]).map(function(c){ return "<td>"+mdInline(c,highlight)+"</td>"; }).join("")+"</tr>";
+      }
+      out.push(html+"</tbody></table></div>");
+      return;
+    }
+    if(lines.every(function(l){ return /^\s*\d+\.\s+/.test(l); })){
+      out.push("<ol>"+lines.map(function(l){
+        return "<li>"+mdInline(l.replace(/^\s*\d+\.\s+/,""),highlight)+"</li>";
+      }).join("")+"</ol>");
+      return;
+    }
+    if(lines.every(function(l){ return /^\s*[-*]\s+/.test(l); })){
+      out.push("<ul>"+lines.map(function(l){
+        return "<li>"+mdInline(l.replace(/^\s*[-*]\s+/,""),highlight)+"</li>";
+      }).join("")+"</ul>");
+      return;
+    }
+    if(lines.every(function(l){ return /^\s*>/.test(l); })){
+      out.push("<blockquote>"+mdInline(lines.map(function(l){ return l.replace(/^\s*>\s?/,""); }).join(" "),highlight)+"</blockquote>");
+      return;
+    }
+    var hm=lines[0].match(/^(#{2,4})\s+(.*)$/);
+    if(hm && lines.length===1){
+      var tag=hm[1].length<=2?"h2":"h3";
+      out.push("<"+tag+">"+mdInline(hm[2],highlight)+"</"+tag+">");
+      return;
+    }
+    out.push("<p>"+mdInline(lines.join(" "),highlight)+"</p>");
+  });
+  return out.join("");
+}
+
+/* --- סימניות --- */
+function bookmarkId(n,layer,section){ return n+"_"+layer+"_"+section; }
+function findBookmark(n,layer,section){
+  for(var i=0;i<S.bookmarks.length;i++){
+    var b=S.bookmarks[i];
+    if(b.lesson===n&&b.layer===layer&&b.section===section) return b;
+  }
+  return null;
+}
+function bookmarkSVG(on){
+  return '<svg width="20" height="20" viewBox="0 0 24 24" fill="'+(on?"currentColor":"none")
+    +'" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">'
+    +'<path d="M6 3.5h12V21l-6-4.2L6 21z"/></svg>';
+}
+function toggleBookmark(n,layer,section,title){
+  var existing=findBookmark(n,layer,section);
+  if(existing){
+    S.bookmarks=S.bookmarks.filter(function(b){ return b.id!==existing.id; });
+  } else {
+    S.bookmarks.unshift({id:uid(),lesson:n,layer:layer,section:section,title:title,createdAt:Date.now()});
+  }
+  save(); render();
+}
+function deleteBookmark(id){
+  S.bookmarks=S.bookmarks.filter(function(b){ return b.id!==id; });
+  save(); render();
+}
+
+/* --- ניווט בלימוד --- */
+function openLesson(n,layer,section,highlight){
+  curLesson=n;
+  curLayer=layer||"full";
+  studyHighlight=highlight||"";
+  S.reading.lastLesson=n; S.reading.lastLayer=curLayer; S.reading.lastSection=section||0;
+  save();
+  view="lesson"; render();
+  if(section){
+    var el=document.getElementById("sec-"+section);
+    if(el) el.scrollIntoView();
+    else window.scrollTo(0,0);
+  } else window.scrollTo(0,0);
+}
+function setStudyLayer(layer){
+  curLayer=layer; studyHighlight="";
+  S.reading.lastLayer=layer; S.reading.lastSection=0; save();
+  render(); window.scrollTo(0,0);
+}
+function jumpSection(section){
+  S.reading.lastSection=section; save();
+  var el=document.getElementById("sec-"+section);
+  if(el) el.scrollIntoView({behavior:"smooth"});
+}
+function setFontScale(delta){
+  var v=Math.round((S.reading.fontScale+delta)*10)/10;
+  S.reading.fontScale=Math.max(0.8,Math.min(1.5,v));
+  save(); render();
+}
+function toggleRead(n,layer){
+  var k=readKey(n,layer);
+  if(S.reading.read[k]) delete S.reading.read[k];
+  else S.reading.read[k]=true;
+  save(); render();
+}
+
+/* --- חיפוש --- */
+function studySearch(q){
+  q=(q||"").trim();
+  var box=document.getElementById("study-results");
+  if(!box) return;
+  if(q.length<2){ box.innerHTML=""; return; }
+  var results=[];
+  (window.BAMESILA_SUMMARIES||[]).forEach(function(lesson){
+    STUDY_LAYERS.forEach(function(l){
+      if(l.id==="practice"&&!lesson.practice) return;
+      lessonSections(lesson,l.id).forEach(function(sec,si){
+        var hay=(sec.heading||"")+"\n"+(sec.body||"");
+        var idx=hay.indexOf(q);
+        if(idx<0) return;
+        var start=Math.max(0,idx-55), end=Math.min(hay.length,idx+q.length+75);
+        var snip=(start>0?"…":"")+hay.slice(start,end).replace(/\s+/g," ")+(end<hay.length?"…":"");
+        results.push({lesson:lesson,layer:l.id,section:si,heading:sec.heading,snip:snip});
+      });
+    });
+  });
+  if(!results.length){
+    box.innerHTML='<div class="notice">לא נמצא ״'+esc(q)+'״ בסיכומים.</div>';
+    return;
+  }
+  box.innerHTML='<p class="muted small">'+results.length+' תוצאות'+(results.length>40?" (מוצגות 40 ראשונות)":"")+'</p>'
+    +results.slice(0,40).map(function(r){
+      return '<button class="search-result" onclick="openLesson('+r.lesson.n+',\''+r.layer+'\','+r.section+','
+        +JSON.stringify(q).replace(/"/g,"&quot;")+')">'
+        +'<span class="sm">שיעור '+r.lesson.n+": "+esc(r.lesson.title)+" · "+studyLayerLabel(r.layer)
+        +(r.heading?" · "+esc(r.heading):"")+"</span>"
+        +'<span class="ss" style="display:block">'+mdInline(r.snip,q)+"</span></button>";
+    }).join("");
+}
+
+/* --- מסך בית לימוד --- */
+function vStudy(){
+  ensureSummaries();
+  var html='<div class="sunrise">'+sunriseSVG()+'<div>'
+    +'<div class="greet"><b>לימוד</b> · סיכומי הסדנה</div>'
+    +'<h1 class="title">סיכומי השיעורים</h1>'
+    +'<p class="subtitle">15 שיעורים, ארבע שכבות: פסקה, תמצות, סיכום מלא ועבודה מעשית.</p></div></div>';
+  if(summariesState!=="ready"){
+    return html + lockedHTML();
+  }
+  html+='<div class="btn-row" style="justify-content:flex-end;margin:0">'
+    +'<button class="btn ghost" onclick="lockSummaries()" aria-label="נעילת הסיכומים במכשיר הזה">נעילה</button></div>';
+  var last=S.reading.lastLesson?lessonByN(S.reading.lastLesson):null;
+  if(last){
+    html+='<section class="card"><h2>ממשיכים לקרוא</h2>'
+      +'<p class="muted" style="margin:0">שיעור '+last.n+": "+esc(last.title)+" · "+studyLayerLabel(S.reading.lastLayer||"full")+'</p>'
+      +'<div class="btn-row"><button class="btn" onclick="openLesson('+last.n+',\''+(S.reading.lastLayer||"full")+'\','+(S.reading.lastSection||0)+')">המשך מהמקום שעצרת</button></div></section>';
+  }
+  html+='<section class="card"><h2>חיפוש בסיכומים</h2>'
+    +'<label class="f" for="study-q">מילה או ביטוי</label>'
+    +'<input type="text" id="study-q" placeholder="למשל: חלל פנוי" '
+    +'oninput="studySearch(this.value)" autocomplete="off">'
+    +'<div id="study-results" aria-live="polite"></div></section>';
+
+  html+='<h2 class="serif" style="font-size:24px;margin:26px 2px 2px">הסימניות שלי</h2>';
+  if(S.bookmarks.length){
+    html+=S.bookmarks.map(function(b){
+      var lesson=lessonByN(b.lesson);
+      return '<div class="bm-row"><button class="grow" onclick="openLesson('+b.lesson+',\''+b.layer+'\','+b.section+')">'
+        +'<span class="bt">'+esc(b.title)+'</span><br>'
+        +'<span class="bm">שיעור '+b.lesson+(lesson?": "+esc(lesson.title):"")+" · "+studyLayerLabel(b.layer)+"</span></button>"
+        +'<button class="icon-btn" onclick="deleteBookmark(\''+b.id+'\')" aria-label="מחיקת סימנייה: '+esc(b.title)+'" title="מחיקה">✕</button></div>';
+    }).join("");
+  } else {
+    html+='<p class="muted" style="margin:4px 2px">אין עדיין סימניות. בתוך שיעור, ליד כל כותרת סעיף יש כפתור סימנייה.</p>';
+  }
+
+  html+='<h2 class="serif" style="font-size:24px;margin:26px 2px 2px">השיעורים</h2>'
+    +'<p class="muted small" style="margin:0 2px">הנקודות מראות אילו שכבות סומנו כנקראו.</p>';
+  html+=(window.BAMESILA_SUMMARIES||[]).map(function(lesson){
+    var layers=lessonLayers(lesson), done=lessonReadCount(lesson);
+    return '<button class="lesson-row" onclick="openLesson('+lesson.n+',\'full\',0)">'
+      +'<span class="num">'+lesson.n+'</span><span class="grow">'
+      +'<span class="lt">'+esc(lesson.title)+'</span><br>'
+      +'<span class="lm">'+(lesson.practice?"כולל עבודה מעשית":"בלי עבודה מעשית בספרון")
+      +" · נקראו "+done+" מתוך "+layers.length+" שכבות</span>"
+      +'<span class="read-dots" aria-hidden="true">'
+      +layers.map(function(l){ return '<i class="'+(S.reading.read[readKey(lesson.n,l.id)]?"on":"")+'"></i>'; }).join("")
+      +'</span></span><span class="chev">‹</span></button>';
+  }).join("");
+  return html;
+}
+
+/* --- קורא שיעור --- */
+function vLesson(){
+  ensureSummaries();
+  if(summariesState!=="ready"){
+    return lockedHTML()
+      +'<div class="btn-row"><button class="btn soft" onclick="go(\'study\')">חזרה ללימוד</button></div>';
+  }
+  var lesson=lessonByN(curLesson);
+  if(!lesson) return '<div class="card empty"><div class="big">השיעור לא נמצא</div>'
+    +'<div class="btn-row"><button class="btn" onclick="go(\'study\')">חזרה ללימוד</button></div></div>';
+  if(curLayer==="practice"&&!lesson.practice) curLayer="full";
+  var sections=lessonSections(lesson,curLayer);
+  var isRead=!!S.reading.read[readKey(lesson.n,curLayer)];
+
+  var html='<button class="btn ghost" onclick="go(\'study\')" aria-label="חזרה למסך הלימוד">→ כל השיעורים</button>'
+    +'<p class="step-k" style="margin:18px 2px 0">שיעור '+lesson.n+' מתוך 15</p>'
+    +'<h1 class="title">'+esc(lesson.title)+'</h1>'
+    +(lesson.subtitle?'<p class="subtitle">'+esc(lesson.subtitle)+'</p>':"");
+
+  html+='<div class="seg layer-seg" role="tablist" aria-label="שכבת קריאה">'
+    +lessonLayers(lesson).map(function(l){
+      return '<button role="tab" aria-selected="'+(curLayer===l.id)+'" class="'+(curLayer===l.id?"on":"")
+        +'" onclick="setStudyLayer(\''+l.id+'\')">'+l.t+"</button>";
+    }).join("")+"</div>";
+  if(!lesson.practice){
+    html+='<div class="notice">לשיעור זה לא הוגדרה עבודה מעשית בספרון הליווי ליום־יום'
+      +(lesson.n===11?" — שיעור 11 הוא שיעור הבנה, והעבודה מגיעה בשיעור 12.":"")+"</div>";
+  }
+  if(curLayer==="practice"&&lesson.practice){
+    html+='<p class="muted" style="margin:4px 2px">'+esc(lesson.practice.title)+"</p>";
+  }
+
+  html+='<div class="reader-tools">'
+    +'<button class="btn soft font-btn" onclick="setFontScale(-0.1)" aria-label="הקטנת גודל האותיות">A−</button>'
+    +'<button class="btn soft font-btn" onclick="setFontScale(0.1)" aria-label="הגדלת גודל האותיות">A+</button>'
+    +'<span class="sp"></span>'
+    +'<button class="btn '+(isRead?"soft":"")+'" onclick="toggleRead('+lesson.n+',\''+curLayer+'\')" aria-pressed="'+isRead+'">'
+    +(isRead?"✓ נקרא — לחץ לביטול":"סמן כנקרא")+"</button></div>";
+
+  var tocItems=sections.map(function(sec,i){ return {sec:sec,i:i}; })
+    .filter(function(x){ return x.sec.heading; });
+  if(tocItems.length>2){
+    html+='<nav class="toc" aria-label="תוכן עניינים"><h3>בשיעור הזה</h3>'
+      +tocItems.map(function(x){
+        return '<button class="'+(x.sec.level>=3?"lvl3":"")+'" onclick="jumpSection('+x.i+')">'
+          +esc(x.sec.heading)+"</button>";
+      }).join("")+"</nav>";
+  }
+
+  html+='<div class="reader-body" style="font-size:'+Math.round(19*S.reading.fontScale)+'px">';
+  sections.forEach(function(sec,i){
+    var bm=findBookmark(lesson.n,curLayer,i);
+    var bmTitle=sec.heading||("שיעור "+lesson.n+" — "+studyLayerLabel(curLayer));
+    html+='<section class="reader-sec" id="sec-'+i+'"><div class="sec-head">';
+    if(sec.heading){
+      var tag=sec.level>=3?"h3":"h2";
+      html+="<"+tag+">"+mdInline(sec.heading,studyHighlight)+"</"+tag+">";
+    } else {
+      html+='<h2 class="muted" style="font-size:19px">'+esc(studyLayerLabel(curLayer))+"</h2>";
+    }
+    html+='<button class="bm-btn '+(bm?"on":"")+'" onclick="toggleBookmark('+lesson.n+',\''+curLayer+'\','+i+','
+      +JSON.stringify(bmTitle).replace(/"/g,"&quot;")+')" aria-pressed="'+!!bm+'" '
+      +'aria-label="'+(bm?"הסרת סימנייה מ":"הוספת סימנייה ל")+esc(bmTitle)+'" title="סימנייה">'
+      +bookmarkSVG(!!bm)+"</button></div>"
+      +mdToHTML(sec.body,studyHighlight)+"</section>";
+  });
+  html+="</div>";
+
+  html+='<div class="btn-row" style="margin-top:28px">'
+    +(lesson.n>1?'<button class="btn soft" onclick="openLesson('+(lesson.n-1)+',\''+curLayer+'\',0)">→ שיעור '+(lesson.n-1)+"</button>":"")
+    +(lesson.n<15?'<button class="btn" onclick="openLesson('+(lesson.n+1)+',\''+curLayer+'\',0)">שיעור '+(lesson.n+1)+" ←</button>":"")
+    +"</div>";
+  return html;
+}
+
 
 /* ================= באנר ================= */
 var bannerTimer=null, bannerAction=null;
